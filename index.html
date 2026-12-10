@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>STTC Booking</title>
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<style>
+:root{--p:#780B7D;--p2:#5A0860;--pl:#F3E3F4;--g:#A6AFB5;--bg:#F6F5F2;--tx:#2C2C2A;--mu:#888780;--ln:#E6E4DE;--ok:#3B6D11;--bad:#A32D2D;--hh:52px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Segoe UI","Noto Sans Thai","Hiragino Sans",sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer}
+header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:0;z-index:20}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ttl{font-size:16px;font-weight:700}
+.me{font-size:12px;color:#F4C0F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.langs{display:flex;gap:4px}.langs button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px}
+.langs .on{background:#fff;color:var(--p)}
+.tabs{display:flex;gap:6px;margin-top:8px}.tabs button{flex:1;border:0;border-radius:8px;padding:7px 0;background:rgba(255,255,255,.15);color:#fff;font-size:13px}
+.tabs .on{background:#fff;color:var(--p);font-weight:700}
+.test{background:#FAEEDA;color:#633806;font-size:12px;padding:6px 14px;text-align:center}
+.days{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:#fff;border-bottom:1px solid var(--ln);scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{flex:none;border:1px solid var(--ln);background:#fff;border-radius:10px;padding:5px 9px;text-align:center;font-size:11px;color:var(--mu);min-width:52px}
+.days button b{display:block;font-size:15px;color:var(--tx)}
+.days .on{background:var(--p);border-color:var(--p);color:#F4C0F6}.days .on b{color:#fff}
+.days .cal{position:relative;overflow:hidden;color:var(--p)}.days .cal input{position:absolute;inset:0;opacity:0}
+.dayhd{padding:8px 14px 2px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.dayhd small{font-weight:400;color:var(--mu);font-size:11px}
+.tbd{margin:6px 12px 0;background:#fff;border:1px dashed #9A4D9E;border-radius:10px;padding:6px 10px;font-size:12px}
+.tbd div{padding:3px 0;cursor:pointer}
+.wrap{overflow-x:auto;padding:6px 0 90px}
+.grid{display:grid;position:relative;min-width:100%}
+.colh{position:sticky;top:0;background:var(--bg);z-index:5;text-align:center;font-size:12px;font-weight:700;padding:6px 2px 4px;border-bottom:1px solid var(--ln);line-height:1.2}
+.colh small{display:block;font-weight:400;color:var(--mu);font-size:10px}
+.tcol{position:relative}
+.tcol div{height:var(--hh);font-size:10px;color:var(--mu);text-align:right;padding-right:4px;transform:translateY(-6px)}
+.col{position:relative;border-left:1px solid var(--ln);background:repeating-linear-gradient(#fff 0 calc(var(--hh) - 1px),var(--ln) calc(var(--hh) - 1px) var(--hh))}
+.col.past{background:repeating-linear-gradient(#F1EFE8 0 calc(var(--hh) - 1px),var(--ln) calc(var(--hh) - 1px) var(--hh))}
+.bk{position:absolute;left:2px;right:2px;background:var(--pl);color:var(--p2);border-radius:6px;padding:2px 4px;font-size:10.5px;line-height:1.25;overflow:hidden;border-left:3px solid var(--p);cursor:pointer}
+.bk.mine{background:#E8D2EA}.bk.test{background:repeating-linear-gradient(135deg,#F3E3F4 0 6px,#FBF4FB 6px 12px)}
+.bk.dv{background:#fff;border:1px dashed #9A4D9E;border-left:3px dashed #9A4D9E;left:auto;width:42%;right:2px;z-index:2}
+.bk b{font-weight:700}
+.now{position:absolute;left:0;right:0;height:2px;background:#D93036;z-index:3;pointer-events:none}
+.hint{font-size:11px;color:var(--mu);text-align:center;padding:4px 12px}
+.ver{position:fixed;right:6px;bottom:4px;font-size:9px;color:#C8C6BE;z-index:1}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;display:none}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;z-index:41;max-height:88vh;overflow:auto;padding:10px 16px calc(18px + env(safe-area-inset-bottom));transform:translateY(105%);transition:transform .2s}
+.sheet.open{transform:none}.veil.open{display:block}
+.grab{width:38px;height:4px;border-radius:9px;background:#D3D1C7;margin:0 auto 8px}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.lab{font-size:11px;color:var(--mu);margin:10px 0 3px}
+.in,.sel{width:100%;font:inherit;font-size:15px;border:1px solid #C7C4BB;border-radius:9px;padding:9px 10px;background:#fff;color:var(--tx)}
+.in:disabled{background:#F1EFE8;color:var(--tx);border-color:#F1EFE8}
+.two{display:flex;gap:8px}.two>div{flex:1}
+.seg{display:flex;background:#F1EFE8;border-radius:9px;padding:3px;gap:3px}.seg button{flex:1;border:0;background:transparent;border-radius:7px;padding:7px 0}
+.seg .on{background:#fff;color:var(--p);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}
+.btn{width:100%;border:0;border-radius:10px;padding:12px 0;font-size:15px;font-weight:700;margin-top:10px}
+.pri{background:var(--p);color:#fff}.sec{background:#F1EFE8;color:var(--tx)}.dan{background:#FCEBEB;color:var(--bad)}
+.row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.sub{font-size:11px;color:var(--mu);text-align:center;margin-top:2px}
+.err{background:#FCEBEB;color:var(--bad);border-radius:9px;padding:8px 10px;font-size:13px;margin-top:10px;display:none;white-space:pre-wrap}
+.kv{font-size:14px;line-height:1.7}.kv div{display:flex;gap:6px}.kv span:first-child{flex:none;width:22px;text-align:center}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:12px}
+.depts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.depts button{border:1px solid #C7C4BB;background:#fff;border-radius:99px;padding:7px 12px}
+.depts .on{background:var(--p);border-color:var(--p);color:#fff}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2C2C2A;color:#fff;border-radius:99px;padding:9px 16px;font-size:13px;z-index:60;display:none;max-width:90vw;text-align:center}
+.load{padding:60px 20px;text-align:center;color:var(--mu)}
+.fatal{margin:30px 16px;background:#fff;border-radius:12px;padding:16px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow"><span class="ttl">STTC Booking</span><span class="me" id="me"></span></div>
+  <div class="hrow" style="margin-top:6px"><span></span><div class="langs" id="langs"></div></div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<div id="testbar" class="test" style="display:none"></div>
+<div id="app"><div class="load">Loading…</div></div>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+<div class="ver" id="ver"></div>
+
+<script>
+/* ===== Settings ===== */
+const LIFF_ID = '2013107900-PrK8QCZd';
+const API_URL = '
+https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
+const PAGE_VERSION = 'P1.0';
+const DEBUG = /[?&]debug=1/.test(location.search);
+
+/* ===== Texts ===== */
+const T = {
+  th: { cars:'🚗 รถ', rooms:'🏢 ห้องประชุม', test:'🧪 โหมดทดลอง — การจองในหน้านี้ไม่แจ้งคนขับ และมีป้าย "ทดสอบ"', tapHint:'แตะช่องว่างเพื่อจอง · แตะการจองเพื่อดูรายละเอียด',
+    pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
+    dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
+    cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
+    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป',
+    by:'จองโดย', openMap:'🗺 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
+    regH:'ลงทะเบียนครั้งแรก', regTxt:'ใส่ชื่อเล่นภาษาอังกฤษ และเลือกแผนก (ครั้งเดียว)', nick:'ชื่อเล่น (ภาษาอังกฤษ)', dept:'แผนก', regGo:'ลงทะเบียน',
+    booked:'✅ จองแล้ว', savedT:'✅ บันทึกแล้ว', cancelled:'ยกเลิกแล้ว', joinedT:'🙋 ร่วมทริปแล้ว', leftT:'ถอนตัวแล้ว', free:'ว่าง',
+    eTime:'เวลาจบต้องหลังเวลาเริ่มค่ะ', ePast:'เวลานี้ผ่านไปแล้วค่ะ', eDest:'กรุณาใส่รายละเอียดค่ะ', eDriver:'กรุณาใส่ชื่อคนขับค่ะ', eClash:'ช่วงเวลานี้ถูกจองแล้ว', eNick:'ชื่อเล่นต้องเป็นตัวอักษรภาษาอังกฤษ 2–20 ตัว', eDept:'กรุณาเลือกแผนก',
+    eLink:'ลิงก์ต้องขึ้นต้นด้วย http', eNet:'เชื่อมต่อไม่ได้ กรุณาลองใหม่', eLogin:'กรุณาปิดแล้วเปิดหน้านี้ใหม่จากไลน์', eGone:'ไม่พบการจองนี้ อาจถูกยกเลิกไปแล้ว', eOwner:'แก้ได้เฉพาะการจองของตัวเองค่ะ', eGen:'ทำรายการไม่สำเร็จ', retry:'ลองใหม่',
+    wd:['อา','จ','อ','พ','พฤ','ศ','ส'] },
+  en: { cars:'🚗 Cars', rooms:'🏢 Meeting rooms', test:'🧪 Trial mode — bookings made here are marked "test" and drivers are not notified', tapHint:'Tap an empty slot to book · tap a booking for details',
+    pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
+    dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
+    cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
+    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip',
+    by:'Booked by', openMap:'🗺 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
+    regH:'First-time registration', regTxt:'Your nickname in English and your department (once only)', nick:'Nickname (English)', dept:'Department', regGo:'Register',
+    booked:'✅ Booked', savedT:'✅ Saved', cancelled:'Cancelled', joinedT:'🙋 Joined', leftT:'Left the trip', free:'Free',
+    eTime:'End time must be after start time', ePast:'That time has passed', eDest:'Please add the details', eDriver:'Please add the driver name', eClash:'This time is already booked', eNick:'Nickname: 2–20 English letters', eDept:'Please choose a department',
+    eLink:'The link must start with http', eNet:'Could not connect. Please try again', eLogin:'Please close and reopen this page from LINE', eGone:'Booking not found (it may have been cancelled)', eOwner:'You can only change your own bookings', eGen:'Something went wrong', retry:'Try again',
+    wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] },
+  ja: { cars:'🚗 社用車', rooms:'🏢 会議室', test:'🧪 試行モード — このページの予約は「テスト」表示になり、ドライバーには通知されません', tapHint:'空いている枠をタップして予約 · 予約をタップで詳細',
+    pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
+    dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
+    cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
+    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便',
+    by:'予約者', openMap:'🗺 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
+    regH:'初回登録', regTxt:'英語のニックネームと部署を登録してください（1回のみ）', nick:'ニックネーム（英字）', dept:'部署', regGo:'登録する',
+    booked:'✅ 予約しました', savedT:'✅ 保存しました', cancelled:'キャンセルしました', joinedT:'🙋 相乗りしました', leftT:'相乗りをやめました', free:'空き',
+    eTime:'終了は開始より後にしてください', ePast:'その時間は過ぎています', eDest:'内容を入力してください', eDriver:'運転手の名前を入力してください', eClash:'この時間は予約済みです', eNick:'英字2〜20文字で入力してください', eDept:'部署を選んでください',
+    eLink:'リンクは http で始めてください', eNet:'接続できません。もう一度お試しください', eLogin:'LINEからこのページを開き直してください', eGone:'予約が見つかりません（キャンセル済みの可能性）', eOwner:'自分の予約のみ変更できます', eGen:'処理できませんでした', retry:'再試行',
+    wd:['日','月','火','水','木','金','土'] }
+};
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+/* ===== State ===== */
+let L = 'th', S = { me: null, test: true, res: [], bks: [], depts: [], today: '' }, kind = 'car', day = '', idToken = '', pending = null;
+const $ = id => document.getElementById(id);
+const t = k => (T[L] && T[L][k]) || T.en[k] || k;
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const toMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+const hm = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
+const dObj = s => new Date(s + 'T00:00:00');
+const iso = d => d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+const fmtDate = s => { const d = dObj(s); return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear() + ' (' + WD_EN[d.getDay()] + ')'; };
+const nowMin = () => { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); };
+const isTbd = b => b.start === 'TBD';
+const resOf = id => S.res.find(r => r.id === id);
+const drv = r => r && r.driver ? (r.driver[L] || r.driver.en || '') : '';
+
+/* ===== Start ===== */
+(async function main() {
+  try { L = localStorage.getItem('sttc_lang') || ''; } catch (e) {}
+  $('ver').textContent = PAGE_VERSION;
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!L) { const g = (liff.getLanguage() || 'th').slice(0, 2); L = T[g] ? g : 'en'; }
+    if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    idToken = liff.getIDToken();
+  } catch (e) { return fatal('E-LIFF', 'LIFF init failed', e); }
+  if (/PASTE_YOUR/.test(API_URL)) return fatal('E-CONFIG', 'API_URL is not set in index.html');
+  drawChrome();
+  await load(true);
+  setInterval(() => { if (!$('sheet').classList.contains('open')) load(false); }, 60000);
+})();
+
+async function api(action, data) {
+  let res;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(Object.assign({ api: action, idToken, lang: L }, data || {})) });
+    res = await r.json();
+  } catch (e) { res = { ok: false, code: 'E-NET', error: String(e) }; }
+  if (DEBUG) console.log(action, res);
+  return res;
+}
+
+async function load(first) {
+  const r = await api('init');
+  if (!r.ok) { if (first) return fatal(r.code, r.error); return; }
+  S = { me: r.me, test: r.test, res: r.resources, bks: r.bookings, depts: r.depts, today: r.today };
+  if (!day || day < S.today) day = S.today;
+  $('ver').textContent = PAGE_VERSION + ' · ' + r.version;
+  drawChrome(); draw();
+}
+
+function fatal(code, msg, e) {
+  $('app').innerHTML = `<div class="fatal"><b>${esc(t('eGen'))}</b><br><span style="color:var(--mu)">(${esc(code)})</span>
+    <p>${esc(code === 'E-LOGIN' ? t('eLogin') : code === 'E-NET' ? t('eNet') : '')}</p>
+    <button class="btn pri" onclick="location.reload()">${esc(t('retry'))}</button>
+    ${DEBUG ? `<pre style="text-align:left;white-space:pre-wrap;font-size:11px">${esc(msg)}\n${esc(e && (e.stack || e))}</pre>` : ''}</div>`;
+}
+
+/* ===== Header, tabs, language ===== */
+function drawChrome() {
+  $('me').textContent = S.me ? '👤 ' + S.me.label : '';
+  $('langs').innerHTML = ['th', 'en', 'ja'].map(x => `<button class="${x === L ? 'on' : ''}" onclick="setLang('${x}')">${x.toUpperCase()}</button>`).join('');
+  $('tabs').innerHTML = `<button class="${kind === 'car' ? 'on' : ''}" onclick="setKind('car')">${esc(t('cars'))}</button><button class="${kind === 'room' ? 'on' : ''}" onclick="setKind('room')">${esc(t('rooms'))}</button>`;
+  $('testbar').style.display = S.test ? 'block' : 'none';
+  $('testbar').textContent = t('test');
+  document.documentElement.lang = L;
+}
+function setLang(x) { L = x; try { localStorage.setItem('sttc_lang', x); } catch (e) {} drawChrome(); draw(); }
+function setKind(k) { kind = k; drawChrome(); draw(); }
+function setDay(d) { day = d; draw(); }
+
+/* ===== Day strip + timetable ===== */
+function draw() {
+  if (!S.today) return;
+  const cols = S.res.filter(r => r.type === kind);
+  const dayB = S.bks.filter(b => b.date === day);
+  const timed = dayB.filter(b => !isTbd(b));
+  let h0 = 7, h1 = 20;
+  timed.forEach(b => { h0 = Math.min(h0, Math.floor(toMin(b.start) / 60)); h1 = Math.max(h1, Math.ceil(toMin(b.end) / 60)); });
+  h0 = Math.max(0, h0); h1 = Math.min(24, h1);
+  const hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 52;
+  const px = m => (m - h0 * 60) * hh / 60;
+
+  // day strip: 21 days from today + calendar
+  let strip = '';
+  for (let i = 0; i < 21; i++) {
+    const d = dObj(S.today); d.setDate(d.getDate() + i); const s = iso(d);
+    strip += `<button class="${s === day ? 'on' : ''}" onclick="setDay('${s}')">${esc(t('wd')[d.getDay()])}<b>${d.getDate()}</b>${d.getMonth() + 1}</button>`;
+  }
+  strip += `<button class="cal">📅<b>…</b><input type="date" min="${S.today}" value="${day}" onchange="this.value&&setDay(this.value)"></button>`;
+
+  const tbd = dayB.filter(b => isTbd(b) && resOf(b.car) && resOf(b.car).type === kind);
+  const isPastDay = day < S.today;
+  const cutoff = day === S.today ? nowMin() : isPastDay ? 24 * 60 : -1;
+
+  let head = `<div class="colh"></div>`, body = `<div class="tcol">`;
+  for (let h = h0; h < h1; h++) body += `<div>${h ? ('0' + h).slice(-2) + ':00' : ''}</div>`;
+  body += `</div>`;
+  cols.forEach(r => {
+    head += `<div class="colh">${esc(r.title)}<small>${esc(drv(r) || (r.shared ? '—' : ''))}</small></div>`;
+    let blocks = '';
+    timed.filter(b => b.car === r.id).forEach(b => {
+      const top = px(toMin(b.start)), hgt = Math.max(18, px(toMin(b.end)) - top - 2);
+      const st = (b.test ? '🧪' : '') + (b.status === 'pending' ? '⏳' : b.status === 'accepted' ? '✅' : b.status === 'declined' ? '❌' : '');
+      const cls = 'bk' + (b.kind === 'delivery' ? ' dv' : '') + (b.mine ? ' mine' : '') + (b.test ? ' test' : '');
+      blocks += `<div class="${cls}" style="top:${top}px;height:${hgt}px" onclick="event.stopPropagation();showBk('${b.id}')">
+        <b>${b.kind === 'delivery' ? '📦 ' : ''}${esc(b.start)}–${esc(b.end)}</b> ${st}<br>${esc(b.dest)}${b.riders.length ? ' 👥' + b.riders.length : ''}<br><span style="opacity:.7">${esc(b.name)}</span></div>`;
+    });
+    if (day === S.today && cutoff >= h0 * 60 && cutoff <= h1 * 60) blocks += `<div class="now" style="top:${px(cutoff)}px"></div>`;
+    body += `<div class="col${isPastDay ? ' past' : ''}" style="height:${(h1 - h0) * hh}px" onclick="tapCol(event,'${r.id}',${h0})">${blocks}</div>`;
+  });
+
+  const minCol = cols.length > 3 ? 92 : 0;
+  $('app').innerHTML = `<div class="days" id="days">${strip}</div>
+    <div class="dayhd">${esc(fmtDate(day))}<small>${esc(t('tapHint'))}</small></div>
+    ${tbd.length ? `<div class="tbd"><b>${esc(t('tbdH'))}</b>${tbd.map(b => `<div onclick="showBk('${b.id}')">${esc(resOf(b.car).title)} · ${esc(b.dest)} <span style="color:var(--mu)">${esc(b.name)}</span></div>`).join('')}</div>` : ''}
+    <div class="wrap"><div class="grid" style="grid-template-columns:44px repeat(${cols.length},minmax(${minCol}px,1fr))">${head}${body}</div></div>`;
+  const on = document.querySelector('#days .on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+
+/* Tap on an empty part of a column → booking form at that time */
+function tapCol(ev, resId, h0) {
+  if (day < S.today) return;
+  const hh = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hh')) || 52;
+  const y = ev.clientY - ev.currentTarget.getBoundingClientRect().top;
+  let start = h0 * 60 + Math.floor(y / hh * 2) * 30;                     // to the half hour
+  if (day === S.today && start < nowMin()) start = Math.ceil(nowMin() / 5) * 5;
+  const next = S.bks.filter(b => b.date === day && b.car === resId && b.kind !== 'delivery' && !isTbd(b) && toMin(b.start) >= start).map(b => toMin(b.start)).sort((a, b) => a - b)[0];
+  let end = Math.min(start + 60, next || 24 * 60, 24 * 60 - 1);
+  if (end <= start) end = Math.min(start + 30, 24 * 60 - 1);
+  openForm({ car: resId, date: day, start: hm(start), end: hm(end), kind: 'trip' });
+}
+
+/* ===== Sheets ===== */
+function openSheet(html) { $('sheet').innerHTML = '<div class="grab"></div>' + html; $('sheet').classList.add('open'); $('veil').classList.add('open'); }
+function closeSheet() { $('sheet').classList.remove('open'); $('veil').classList.remove('open'); }
+$('veil').onclick = closeSheet;
+function toast(m) { const e = $('toast'); e.textContent = m; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', 2600); }
+function showErr(r) {
+  const code = r.code || 'E-?';
+  const map = { 'E-CLASH': t('eClash') + (r.clash ? ` (${r.clash.start}–${r.clash.end} ${r.clash.name})` : ''), 'E-TIME': t('eTime'), 'E-REQ': t('eDest'), 'E-NICK': t('eNick'), 'E-DEPT': t('eDept'),
+    'E-NET': t('eNet'), 'E-LOGIN': t('eLogin'), 'E-GONE': t('eGone'), 'E-OWNER': t('eOwner') };
+  const e = $('err'); if (!e) return toast((map[code] || t('eGen')) + ' (' + code + ')');
+  e.textContent = (map[code] || t('eGen')) + ' (' + code + ')' + (DEBUG ? '\n' + JSON.stringify(r) : '');
+  e.style.display = 'block';
+}
+function localErr(k) { const e = $('err'); e.textContent = t(k); e.style.display = 'block'; }
+
+/* Registration (once). After it, carry on with what they were doing. */
+function needReg(then) {
+  if (S.me) return false;
+  pending = then;
+  openSheet(`<h3>${esc(t('regH'))}</h3><div style="color:var(--mu);font-size:13px">${esc(t('regTxt'))}</div>
+    <div class="lab">${esc(t('nick'))}</div><input class="in" id="rNick" autocomplete="nickname" placeholder="Beam">
+    <div class="lab">${esc(t('dept'))}</div><div class="depts" id="rDept">${S.depts.map(d => `<button onclick="pickDept(this)">${esc(d)}</button>`).join('')}</div>
+    <div class="err" id="err"></div><button class="btn pri" onclick="doReg()">${esc(t('regGo'))}</button>`);
+  return true;
+}
+function pickDept(b) { document.querySelectorAll('#rDept button').forEach(x => x.classList.toggle('on', x === b)); }
+async function doReg() {
+  const nick = $('rNick').value.trim(), on = document.querySelector('#rDept .on');
+  if (!/^[A-Za-z][A-Za-z .'\-]{1,19}$/.test(nick)) return localErr('eNick');
+  if (!on) return localErr('eDept');
+  const r = await api('register', { nick, dept: on.textContent });
+  if (!r.ok) return showErr(r);
+  S.me = r.me; drawChrome(); closeSheet();
+  const p = pending; pending = null; if (p) setTimeout(p, 250);
+}
+
+/* Booking form: new, edit, or "send item" with a trip */
+function openForm(b, editId) {
+  if (!editId && needReg(() => openForm(b))) return;
+  const r = resOf(b.car) || S.res.find(x => x.type === kind);
+  const isRoom = r && r.type === 'room';
+  const via = b.via ? S.bks.find(x => x.id === b.via) : null;
+  const dv = b.kind === 'delivery';
+  const lock = !!via;
+  const opts = S.res.filter(x => isRoom ? x.type === 'room' : x.type === 'car').map(x => `<option value="${x.id}" ${x.id === r.id ? 'selected' : ''}>${esc(x.title)}${drv(x) ? ' · ' + esc(drv(x)) : ''}</option>`).join('');
+  openSheet(`<h3>${esc(editId ? t('edit') : isRoom ? t('bookRoom') : t('bookCar'))}${editId ? ' <small style="color:var(--mu);font-weight:400">' + esc(editId) + '</small>' : ''}</h3>
+    ${!isRoom && !editId && !via ? `<div class="seg" id="fKind"><button class="${dv ? '' : 'on'}" onclick="setFK('trip')">${esc(t('trip'))}</button><button class="${dv ? 'on' : ''}" onclick="setFK('delivery')">${esc(t('deliv'))}</button></div>` : ''}
+    ${via ? `<div class="pill" style="background:var(--pl);color:var(--p2);margin-top:4px">🔗 ${esc(t('withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</div>` : ''}
+    <div class="lab">${esc(t('res'))}</div><select class="sel" id="fRes" ${lock ? 'disabled' : ''} onchange="fResChg()">${opts}</select>
+    <div class="lab">${esc(t('date'))}</div><input class="in" type="date" id="fDate" min="${S.today}" value="${esc(b.date)}" ${lock ? 'disabled' : ''}>
+    <div class="two"><div><div class="lab">${esc(t('start'))}</div>${timeSel('fStart', isTbd(b) ? '09:00' : b.start)}</div>
+      <div><div class="lab">${esc(t('end'))}</div>${timeSel('fEnd', isTbd(b) ? '10:00' : b.end)}</div></div>
+    <label class="chk" id="fTbdRow" style="display:${dv && !via ? 'flex' : 'none'}"><input type="checkbox" id="fTbd" ${isTbd(b) ? 'checked' : ''} onchange="fTbdChg()"> ${esc(t('tbd'))}</label>
+    <div id="fDrvRow" style="display:${r && r.shared ? 'block' : 'none'}"><div class="lab">${esc(t('driver'))}</div><input class="in" id="fDrv" value="${esc(b.driver || (S.me ? S.me.label : ''))}"></div>
+    <div class="lab" id="fDestL">${esc(isRoom ? t('topic') : dv ? t('what') : t('dest'))}</div><input class="in" id="fDest" value="${esc(b.dest || '')}" placeholder="${esc(t('destPh'))}">
+    <div id="fLinkRow" style="display:${isRoom ? 'none' : 'block'}"><div class="lab">${esc(t('link'))}</div><input class="in" id="fLink" type="url" inputmode="url" value="${esc(b.link || '')}" placeholder="https://maps.app.goo.gl/…"></div>
+    <div class="err" id="err"></div>
+    <div class="row2"><button class="btn sec" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="btn pri" id="fGo" onclick="submitForm('${editId || ''}')">${esc(editId ? t('save') : t('book'))}</button></div>`);
+  $('sheet').dataset.kind = dv ? 'delivery' : 'trip';
+  $('sheet').dataset.via = b.via || '';
+  fTbdChg();
+}
+function setFK(k) {
+  $('sheet').dataset.kind = k;
+  document.querySelectorAll('#fKind button').forEach((x, i) => x.classList.toggle('on', (i === 1) === (k === 'delivery')));
+  $('fTbdRow').style.display = k === 'delivery' ? 'flex' : 'none';
+  if (k !== 'delivery') $('fTbd').checked = false;
+  $('fDestL').textContent = k === 'delivery' ? t('what') : t('dest');
+  fTbdChg();
+}
+function fTbdChg() { const on = $('fTbd') && $('fTbd').checked; ['fStartH', 'fStartM', 'fEndH', 'fEndM'].forEach(id => { $(id).disabled = on || !!$('sheet').dataset.via; }); }
+/* 24-hour time as two dropdowns (hour 00–23, minute 00–59): the same on every phone, any minute allowed */
+function timeSel(id, v) {
+  const [h, m] = String(v || '09:00').split(':').map(Number), pad = n => ('0' + n).slice(-2);
+  let hs = '', ms = '';
+  for (let i = 0; i < 24; i++) hs += `<option ${i === h ? 'selected' : ''}>${pad(i)}</option>`;
+  for (let i = 0; i < 60; i++) ms += `<option ${i === m ? 'selected' : ''}>${pad(i)}</option>`;
+  return `<div style="display:flex;align-items:center;gap:4px"><select class="sel" id="${id}H" style="padding:9px 4px;text-align:center">${hs}</select><b>:</b><select class="sel" id="${id}M" style="padding:9px 4px;text-align:center">${ms}</select></div>`;
+}
+const timeVal = id => $(id + 'H').value + ':' + $(id + 'M').value;
+function fResChg() { const r = resOf($('fRes').value); $('fDrvRow').style.display = r && r.shared ? 'block' : 'none'; }
+
+async function submitForm(editId) {
+  const dv = $('sheet').dataset.kind === 'delivery', via = $('sheet').dataset.via;
+  const tbd = dv && $('fTbd').checked;
+  const b = { car: $('fRes').value, date: $('fDate').value, start: tbd ? 'TBD' : timeVal('fStart'), end: tbd ? 'TBD' : timeVal('fEnd'),
+    dest: $('fDest').value.trim(), link: $('fLink') ? $('fLink').value.trim() : '', driver: '', kind: dv ? 'delivery' : 'trip', via };
+  const r = resOf(b.car);
+  if (r && r.shared) b.driver = $('fDrv').value.trim();
+  if (!via && !tbd) {
+    if (!b.start || !b.end || toMin(b.end) <= toMin(b.start)) return localErr('eTime');
+    if (b.date === S.today && toMin(b.start) < nowMin() - 15 && !editId) return localErr('ePast');
+    if (!dv) {
+      const c = S.bks.find(o => o.id !== editId && o.kind !== 'delivery' && o.car === b.car && o.date === b.date && !isTbd(o) && toMin(o.start) < toMin(b.end) && toMin(o.end) > toMin(b.start));
+      if (c) return showErr({ code: 'E-CLASH', clash: c });
+    }
+  }
+  if (!b.dest) return localErr('eDest');
+  if (r && r.shared && !b.driver) return localErr('eDriver');
+  if (b.link && !/^https?:\/\//i.test(b.link)) return localErr('eLink');
+  $('fGo').disabled = true;
+  const res = editId ? await api('update', { id: editId, b }) : await api('book', { b });
+  $('fGo').disabled = false;
+  if (!res.ok) return showErr(res);
+  closeSheet();
+  toast(editId ? t('savedT') : t('booked') + ' ' + res.id);
+  if (!editId && liff.isInClient()) { try { await liff.sendMessages([{ type: 'text', text: '🔖 ' + res.id }]); } catch (e) { if (DEBUG) console.log(e); } }
+  day = b.date; await load(false);
+}
+
+/* Booking details: edit/cancel own; join / send item on others' car trips */
+function showBk(id) {
+  const b = S.bks.find(x => x.id === id); if (!b) return;
+  const r = resOf(b.car), isRoom = r && r.type === 'room', carTrip = r && r.type === 'car' && b.kind !== 'delivery';
+  const st = b.status === 'pending' ? t('stP') : b.status === 'accepted' ? t('stA') : b.status === 'declined' ? t('stD') + (b.reason ? ' — ' + b.reason : '') : '';
+  const via = b.via ? S.bks.find(x => x.id === b.via) : null;
+  let acts = '';
+  if (b.mine) acts = `<div class="row2"><button class="btn sec" onclick='openForm(${JSON.stringify(b).replace(/'/g, "&#39;")},"${b.id}")'>✏️ ${esc(t('edit'))}</button><button class="btn dan" onclick="askCancel('${b.id}')">${esc(t('cancelBk'))}</button></div>`;
+  else if (carTrip && b.date >= S.today) acts = b.joined
+    ? `<div class="sub" style="margin-top:10px">🙋 ${esc(t('joined'))}</div><button class="btn sec" onclick="doLeave('${b.id}')">${esc(t('leave'))}</button>`
+    : `<div class="row2"><div style="flex:1"><button class="btn pri" onclick="askJoin('${b.id}')">${esc(t('join'))}</button><div class="sub">${esc(t('joinSub'))}</div></div>
+       <div style="flex:1"><button class="btn sec" onclick="sendWith('${b.id}')">${esc(t('send'))}</button><div class="sub">${esc(t('sendSub'))}</div></div></div>`;
+  openSheet(`<h3>${b.kind === 'delivery' ? '📦 ' : ''}${esc(r ? r.title : b.car)} <small style="color:var(--mu);font-weight:400">${esc(drv(r))}</small></h3>
+    <div class="kv">
+      <div><span>📅</span><span>${esc(fmtDate(b.date))}</span></div>
+      <div><span>⏰</span><span>${isTbd(b) ? esc(t('tbd')) : esc(b.start + '–' + b.end)}</span></div>
+      <div><span>${isRoom ? '📝' : b.kind === 'delivery' ? '📦' : '📍'}</span><span>${esc(b.dest)}</span></div>
+      ${via ? `<div><span>🔗</span><span>${esc(t('withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</span></div>` : ''}
+      ${b.driver ? `<div><span>🧑‍✈️</span><span>${esc(b.driver)}</span></div>` : ''}
+      <div><span>👤</span><span>${esc(t('by'))}: ${esc(b.name)}</span></div>
+      ${b.riders.length ? `<div><span>👥</span><span>${esc(t('riders'))}: ${b.riders.map(x => esc(x.name) + (x.note ? ' <span style="color:var(--mu)">— ' + esc(x.note) + '</span>' : '')).join(', ')}</span></div>` : ''}
+      ${st ? `<div><span></span><span>${esc(st)}</span></div>` : ''}
+      ${b.test ? `<div><span></span><span class="pill" style="background:#FAEEDA;color:#633806">${esc(t('testTag'))}</span></div>` : ''}
+      <div><span></span><span style="color:var(--mu);font-size:12px">🔖 ${esc(b.id)}</span></div>
+    </div>
+    ${b.link ? `<a class="btn sec" style="display:block;text-align:center;text-decoration:none" href="${esc(b.link)}" target="_blank" rel="noopener">${esc(t('openMap'))}</a>` : ''}
+    <div class="err" id="err"></div>${acts}
+    <button class="btn sec" style="background:transparent" onclick="closeSheet()">${esc(t('cancel'))}</button>`);
+}
+function askCancel(id) {
+  openSheet(`<h3>${esc(t('sureCancel'))}</h3><div style="color:var(--mu)">🔖 ${esc(id)}</div><div class="err" id="err"></div>
+    <div class="row2"><button class="btn sec" onclick="showBk('${id}')">${esc(t('back'))}</button><button class="btn dan" id="cGo" onclick="doCancel('${id}')">${esc(t('yesCancel'))}</button></div>`);
+}
+async function doCancel(id) { $('cGo').disabled = true; const r = await api('cancel', { id }); if (!r.ok) { $('cGo').disabled = false; return showErr(r); } closeSheet(); toast(t('cancelled')); await load(false); }
+function askJoin(id) {
+  if (needReg(() => askJoin(id))) return;
+  openSheet(`<h3>${esc(t('join'))}</h3><div style="color:var(--mu)">${esc(t('joinSub'))} · 🔖 ${esc(id)}</div>
+    <div class="lab">${esc(t('joinNote'))}</div><input class="in" id="jNote" maxlength="80" placeholder="${esc(t('joinNotePh'))}">
+    <div class="err" id="err"></div><div class="row2"><button class="btn sec" onclick="showBk('${id}')">${esc(t('back'))}</button><button class="btn pri" id="jGo" onclick="doJoin('${id}')">${esc(t('joinGo'))}</button></div>`);
+}
+async function doJoin(id) { $('jGo').disabled = true; const r = await api('join', { id, note: $('jNote').value.trim() }); if (!r.ok) { $('jGo').disabled = false; return showErr(r); } closeSheet(); toast(t('joinedT')); await load(false); }
+async function doLeave(id) { const r = await api('leave', { id }); if (!r.ok) return showErr(r); closeSheet(); toast(t('leftT')); await load(false); }
+function sendWith(id) {
+  const b = S.bks.find(x => x.id === id); if (!b) return;
+  if (needReg(() => sendWith(id))) return;
+  openForm({ car: b.car, date: b.date, start: b.start, end: b.end, kind: 'delivery', via: b.id });
+}
+</script>
+</body>
+</html>

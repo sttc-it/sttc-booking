@@ -103,7 +103,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.7';
+const PAGE_VERSION = 'P1.8';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -171,6 +171,9 @@ const drv = r => r && r.driver ? (r.driver[L] || r.driver.en || '') : '';
     window.__step = 'login';
     if (!L) { const g = (liff.getLanguage() || 'th').slice(0, 2); L = T[g] ? g : 'en'; }
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
+    // a browser keeps the LINE login, but its ID token runs out after about an hour → sign in again quietly
+    const dec = liff.getDecodedIDToken();
+    if (!dec || dec.exp * 1000 < Date.now() + 60000) { if (relogin()) return; }
     idToken = liff.getIDToken();
   } catch (e) { return fatal('E-LIFF', 'LIFF init failed', e); }
   if (/PASTE_YOUR/.test(API_URL)) return fatal('E-CONFIG', 'API_URL is not set in index.html');
@@ -191,6 +194,7 @@ async function api(action, data) {
     try { res = JSON.parse(txt); } catch (e) { res = { ok: false, code: 'E-API-HTML', error: txt.slice(0, 300) }; }
   } catch (e) { res = { ok: false, code: 'E-NET', error: String(e) }; }
   if (DEBUG) console.log(action, res);
+  if (res.code === 'E-LOGIN' && relogin()) return new Promise(() => {});   // the page is leaving to sign in again
   return res;
 }
 
@@ -201,6 +205,19 @@ async function load(first) {
   if (!day || day < S.today) day = S.today;
   $('ver').textContent = PAGE_VERSION + ' · ' + r.version;
   drawChrome(); draw();
+}
+
+/* Sign in again once (outside LINE; inside LINE the token is renewed by LINE itself). Returns true if the page is leaving. */
+function relogin() {
+  try {
+    if (liff.isInClient()) return false;
+    const k = 'sttc_relogin', last = +(sessionStorage.getItem(k) || 0);
+    if (Date.now() - last < 60000) return false;                       // tried a moment ago: show the error instead of looping
+    sessionStorage.setItem(k, String(Date.now()));
+    liff.logout();
+    liff.login({ redirectUri: location.href.replace(/[?&]liff\.state=[^&]*/, '') });
+    return true;
+  } catch (e) { return false; }
 }
 
 function fatal(code, msg, e) {

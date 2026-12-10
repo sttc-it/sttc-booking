@@ -24,7 +24,7 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 .days button{flex:none;border:1px solid var(--ln);background:#fff;border-radius:10px;padding:5px 9px;text-align:center;font-size:11px;color:var(--mu);min-width:52px}
 .days button b{display:block;font-size:15px;color:var(--tx)}
 .days .on{background:var(--p);border-color:var(--p);color:#F4C0F6}.days .on b{color:#fff}
-.days .cal{position:relative;overflow:hidden;color:var(--p)}.days .cal input{position:absolute;inset:0;opacity:0}
+.days .cal{position:relative;overflow:hidden;color:var(--p)}.days .cal input{position:absolute;inset:0;opacity:0;pointer-events:none}
 .dayhd{padding:8px 14px 2px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
 .dayhd small{font-weight:400;color:var(--mu);font-size:11px}
 .tbd{margin:6px 12px 0;background:#fff;border:1px dashed #9A4D9E;border-radius:10px;padding:6px 10px;font-size:12px}
@@ -100,7 +100,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.1';
+const PAGE_VERSION = 'P1.2';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -219,6 +219,13 @@ function drawChrome() {
 function setLang(x) { L = x; try { localStorage.setItem('sttc_lang', x); } catch (e) {} drawChrome(); draw(); }
 function setKind(k) { kind = k; drawChrome(); draw(); }
 function setDay(d) { day = d; draw(); }
+/* 📅 button: open the phone's date picker; where that is not possible, a small sheet with a visible date box */
+function pickDay(btn) {
+  const i = btn.querySelector('input');
+  try { if (i.showPicker) { i.showPicker(); return; } } catch (e) {}
+  openSheet(`<h3>${esc(t('pick'))}</h3><input class="in" type="date" id="dayPick2" min="${S.today}" value="${day}">
+    <div class="row2"><button class="btn sec" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="btn pri" onclick="const v=$('dayPick2').value;closeSheet();if(v)setDay(v)">OK</button></div>`);
+}
 
 /* ===== Day strip + timetable ===== */
 function draw() {
@@ -238,7 +245,7 @@ function draw() {
     const d = dObj(S.today); d.setDate(d.getDate() + i); const s = iso(d);
     strip += `<button class="${s === day ? 'on' : ''}" onclick="setDay('${s}')">${esc(t('wd')[d.getDay()])}<b>${d.getDate()}</b>${d.getMonth() + 1}</button>`;
   }
-  strip += `<button class="cal">📅<b>…</b><input type="date" min="${S.today}" value="${day}" onchange="this.value&&setDay(this.value)"></button>`;
+  strip += `<button class="cal" onclick="pickDay(this)">📅<b>…</b><input type="date" id="dayPick" min="${S.today}" value="${day}" tabindex="-1" onchange="this.value&&setDay(this.value)"></button>`;
 
   const tbd = dayB.filter(b => isTbd(b) && resOf(b.car) && resOf(b.car).type === kind);
   const isPastDay = day < S.today;

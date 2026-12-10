@@ -36,11 +36,11 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 .grid{display:grid;position:relative;min-width:100%}
 .colh{position:sticky;top:0;background:var(--bg);z-index:5;text-align:center;font-size:12px;font-weight:700;padding:6px 2px 4px;border-bottom:1px solid var(--ln);line-height:1.2}
 .colh small{display:block;font-weight:400;color:var(--mu);font-size:10px}
-.tcol{position:relative}
-.tcol div{height:var(--hh);font-size:10px;color:var(--mu);text-align:right;padding-right:4px;transform:translateY(-6px)}
-.col{position:relative;border-left:1px solid var(--ln);background:repeating-linear-gradient(#fff 0 calc(var(--hh) - 1px),var(--ln) calc(var(--hh) - 1px) var(--hh))}
-.col.past{background:repeating-linear-gradient(#F1EFE8 0 calc(var(--hh) - 1px),var(--ln) calc(var(--hh) - 1px) var(--hh))}
-.bk{position:absolute;left:2px;right:2px;background:var(--pl);color:var(--p2);border-radius:6px;padding:2px 4px;font-size:10.5px;line-height:1.25;overflow:hidden;border-left:3px solid var(--p);cursor:pointer}
+.tcol{position:relative;margin-top:10px}
+.tcol div{height:var(--hh);font-size:10px;line-height:12px;color:var(--mu);text-align:right;padding-right:4px;transform:translateY(-6px)}
+.col{position:relative;margin-top:10px;border-left:1px solid var(--ln);border-bottom:1px solid var(--ln);background:repeating-linear-gradient(var(--ln) 0 1px,#fff 1px var(--hh))}
+.col.past{background:repeating-linear-gradient(var(--ln) 0 1px,#F1EFE8 1px var(--hh))}
+.bk{position:absolute;left:2px;right:2px;text-align:left;background:var(--pl);color:var(--p2);border-radius:6px;padding:2px 4px;font-size:10.5px;line-height:1.25;overflow:hidden;border-left:3px solid var(--p);cursor:pointer}
 .bk.mine{background:#E8D2EA}.bk.test{background:repeating-linear-gradient(135deg,#F3E3F4 0 6px,#FBF4FB 6px 12px)}
 .bk.dv{background:#fff;border:1px dashed #9A4D9E;border-left:3px dashed #9A4D9E;left:auto;width:42%;right:2px;z-index:2}
 .bk b{font-weight:700}
@@ -103,7 +103,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.3';
+const PAGE_VERSION = 'P1.4';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -263,7 +263,7 @@ function draw() {
   const cutoff = day === S.today ? nowMin() : isPastDay ? 24 * 60 : -1;
 
   let head = `<div class="colh"></div>`, body = `<div class="tcol">`;
-  for (let h = h0; h < h1; h++) body += `<div>${h ? ('0' + h).slice(-2) + ':00' : ''}</div>`;
+  for (let h = h0; h < h1; h++) body += `<div>${('0' + h).slice(-2)}:00</div>`;
   body += `</div>`;
   cols.forEach(r => {
     head += `<div class="colh">${esc(r.title)}<small>${esc(drv(r) || (r.shared ? '—' : ''))}</small></div>`;

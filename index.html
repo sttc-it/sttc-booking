@@ -78,6 +78,19 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 </header>
 <div id="testbar" class="test" style="display:none"></div>
 <div id="app"><div class="load">Loading…</div></div>
+<script>
+/* If anything below fails to run, show why instead of staying on "Loading…" */
+window.addEventListener('error', function (e) {
+  var a = document.getElementById('app');
+  if (a && /Loading/.test(a.textContent)) a.innerHTML = '<div style="margin:30px 16px;background:#fff;border-radius:12px;padding:16px;font-size:13px"><b>E-SCRIPT</b><br>' +
+    String(e.message || e).replace(/</g, '&lt;') + '<br><small>line ' + (e.lineno || '?') + '</small></div>';
+});
+setTimeout(function () {
+  var a = document.getElementById('app');
+  if (a && /Loading/.test(a.textContent)) a.innerHTML = '<div style="margin:30px 16px;background:#fff;border-radius:12px;padding:16px;font-size:13px"><b>E-TIMEOUT</b><br>' +
+    (window.__step || 'start') + '<br><small>' + location.href.replace(/</g, '&lt;') + '</small></div>';
+}, 15000);
+</script>
 <div class="veil" id="veil"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
@@ -87,8 +100,8 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.0';
-const DEBUG = /[?&]debug=1/.test(location.search);
+const PAGE_VERSION = 'P1.1';
+const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
 const T = {
@@ -148,14 +161,18 @@ const drv = r => r && r.driver ? (r.driver[L] || r.driver.en || '') : '';
 (async function main() {
   try { L = localStorage.getItem('sttc_lang') || ''; } catch (e) {}
   $('ver').textContent = PAGE_VERSION;
+  window.__step = 'liff.init (LIFF ID / Endpoint URL?)';
   try {
+    if (typeof liff === 'undefined') return fatal('E-SDK', 'LINE SDK did not load');
     await liff.init({ liffId: LIFF_ID });
+    window.__step = 'login';
     if (!L) { const g = (liff.getLanguage() || 'th').slice(0, 2); L = T[g] ? g : 'en'; }
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     idToken = liff.getIDToken();
   } catch (e) { return fatal('E-LIFF', 'LIFF init failed', e); }
   if (/PASTE_YOUR/.test(API_URL)) return fatal('E-CONFIG', 'API_URL is not set in index.html');
   drawChrome();
+  window.__step = 'loading data from Apps Script (API_URL? deployment access "Anyone"?)';
   await load(true);
   setInterval(() => { if (!$('sheet').classList.contains('open')) load(false); }, 60000);
 })();
@@ -163,9 +180,12 @@ const drv = r => r && r.driver ? (r.driver[L] || r.driver.en || '') : '';
 async function api(action, data) {
   let res;
   try {
-    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, signal: ctl.signal,
       body: JSON.stringify(Object.assign({ api: action, idToken, lang: L }, data || {})) });
-    res = await r.json();
+    clearTimeout(timer);
+    const txt = await r.text();
+    try { res = JSON.parse(txt); } catch (e) { res = { ok: false, code: 'E-API-HTML', error: txt.slice(0, 300) }; }
   } catch (e) { res = { ok: false, code: 'E-NET', error: String(e) }; }
   if (DEBUG) console.log(action, res);
   return res;
@@ -184,7 +204,7 @@ function fatal(code, msg, e) {
   $('app').innerHTML = `<div class="fatal"><b>${esc(t('eGen'))}</b><br><span style="color:var(--mu)">(${esc(code)})</span>
     <p>${esc(code === 'E-LOGIN' ? t('eLogin') : code === 'E-NET' ? t('eNet') : '')}</p>
     <button class="btn pri" onclick="location.reload()">${esc(t('retry'))}</button>
-    ${DEBUG ? `<pre style="text-align:left;white-space:pre-wrap;font-size:11px">${esc(msg)}\n${esc(e && (e.stack || e))}</pre>` : ''}</div>`;
+    <pre style="text-align:left;white-space:pre-wrap;font-size:11px;color:var(--mu)">${esc(msg)}${e ? '\n' + esc(e.message || e) : ''}${DEBUG && e && e.stack ? '\n' + esc(e.stack) : ''}</pre></div>`;
 }
 
 /* ===== Header, tabs, language ===== */

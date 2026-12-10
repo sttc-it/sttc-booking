@@ -14,7 +14,7 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .ttl{font-size:16px;font-weight:700}
 .me{font-size:12px;color:#F4C0F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
-.langs{display:flex;gap:4px}.langs button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:2px 8px;font-size:11px}
+.langs{display:flex;gap:4px}.langs button{background:transparent;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:99px;padding:3px 10px;font-size:12px}
 .langs .on{background:#fff;color:var(--p)}
 .tabs{display:flex;gap:6px;margin-top:8px}.tabs button{flex:1;border:0;border-radius:8px;padding:7px 0;background:rgba(255,255,255,.15);color:#fff;font-size:13px}
 .tabs .on{background:#fff;color:var(--p);font-weight:700}
@@ -103,14 +103,14 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.5';
+const PAGE_VERSION = 'P1.6';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
 const T = {
   th: { cars:'🚗 รถ', rooms:'🏢 ห้องประชุม', test:'🧪 โหมดทดลอง — การจองในหน้านี้ไม่แจ้งคนขับ และมีป้าย "ทดสอบ"', tapHint:'แตะช่องว่างเพื่อจอง · แตะการจองเพื่อดูรายละเอียด',
     pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
-    dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
+    dest:'กรุณากรอกรายละเอียดการจอง (สถานที่ / วัตถุประสงค์)', topic:'กรุณากรอกหัวข้อการประชุม', what:'กรุณากรอกรายละเอียด (ส่งอะไร ไปที่ไหน)', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
     cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
     leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป',
     by:'จองโดย', openMap:'🗺 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
@@ -121,7 +121,7 @@ const T = {
     wd:['อา','จ','อ','พ','พฤ','ศ','ส'] },
   en: { cars:'🚗 Cars', rooms:'🏢 Meeting rooms', test:'🧪 Trial mode — bookings made here are marked "test" and drivers are not notified', tapHint:'Tap an empty slot to book · tap a booking for details',
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
-    dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
+    dest:'Please enter the booking details (place / purpose)', topic:'Please enter the meeting topic', what:'Please enter the details (what, and where to)', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
     cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
     leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip',
     by:'Booked by', openMap:'🗺 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
@@ -132,7 +132,7 @@ const T = {
     wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] },
   ja: { cars:'🚗 社用車', rooms:'🏢 会議室', test:'🧪 試行モード — このページの予約は「テスト」表示になり、ドライバーには通知されません', tapHint:'空いている枠をタップして予約 · 予約をタップで詳細',
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
-    dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
+    dest:'予約の詳細を入力してください（行き先・目的）', topic:'会議の内容を入力してください', what:'詳細を入力してください（配送物・届け先）', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
     cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
     leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便',
     by:'予約者', openMap:'🗺 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
@@ -213,7 +213,8 @@ function fatal(code, msg, e) {
 /* ===== Header, tabs, language ===== */
 function drawChrome() {
   $('me').textContent = S.me ? '👤 ' + S.me.label : '';
-  $('langs').innerHTML = ['th', 'en', 'ja'].map(x => `<button class="${x === L ? 'on' : ''}" onclick="setLang('${x}')">${x.toUpperCase()}</button>`).join('');
+  const LN = { th: 'ไทย', en: 'English', ja: '日本語' };
+  $('langs').innerHTML = ['th', 'en', 'ja'].map(x => `<button class="${x === L ? 'on' : ''}" onclick="setLang('${x}')">${LN[x]}</button>`).join('');
   $('tabs').innerHTML = `<button class="${kind === 'car' ? 'on' : ''}" onclick="setKind('car')">${esc(t('cars'))}</button><button class="${kind === 'room' ? 'on' : ''}" onclick="setKind('room')">${esc(t('rooms'))}</button>`;
   $('testbar').style.display = S.test ? 'block' : 'none';
   $('testbar').textContent = t('test');

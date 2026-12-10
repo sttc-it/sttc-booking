@@ -103,14 +103,14 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.6';
+const PAGE_VERSION = 'P1.7';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
 const T = {
   th: { cars:'🚗 รถ', rooms:'🏢 ห้องประชุม', test:'🧪 โหมดทดลอง — การจองในหน้านี้ไม่แจ้งคนขับ และมีป้าย "ทดสอบ"', tapHint:'แตะช่องว่างเพื่อจอง · แตะการจองเพื่อดูรายละเอียด',
     pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
-    dest:'กรุณากรอกรายละเอียดการจอง (สถานที่ / วัตถุประสงค์)', topic:'กรุณากรอกหัวข้อการประชุม', what:'กรุณากรอกรายละเอียด (ส่งอะไร ไปที่ไหน)', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
+    dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', phDest:'กรุณากรอกรายละเอียดการจอง', phTopic:'กรุณากรอกหัวข้อการประชุม', phWhat:'กรุณากรอกรายละเอียดการส่งของ', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
     cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
     leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป',
     by:'จองโดย', openMap:'🗺 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
@@ -121,7 +121,7 @@ const T = {
     wd:['อา','จ','อ','พ','พฤ','ศ','ส'] },
   en: { cars:'🚗 Cars', rooms:'🏢 Meeting rooms', test:'🧪 Trial mode — bookings made here are marked "test" and drivers are not notified', tapHint:'Tap an empty slot to book · tap a booking for details',
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
-    dest:'Please enter the booking details (place / purpose)', topic:'Please enter the meeting topic', what:'Please enter the details (what, and where to)', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
+    dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', phDest:'Please enter the booking details', phTopic:'Please enter the meeting topic', phWhat:'Please enter the delivery details', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
     cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
     leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip',
     by:'Booked by', openMap:'🗺 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
@@ -132,7 +132,7 @@ const T = {
     wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] },
   ja: { cars:'🚗 社用車', rooms:'🏢 会議室', test:'🧪 試行モード — このページの予約は「テスト」表示になり、ドライバーには通知されません', tapHint:'空いている枠をタップして予約 · 予約をタップで詳細',
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
-    dest:'予約の詳細を入力してください（行き先・目的）', topic:'会議の内容を入力してください', what:'詳細を入力してください（配送物・届け先）', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
+    dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', phDest:'予約の詳細を入力してください', phTopic:'会議の内容を入力してください', phWhat:'配送の詳細を入力してください', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
     cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
     leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便',
     by:'予約者', openMap:'🗺 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
@@ -359,7 +359,7 @@ function openForm(b, editId) {
       <div><div class="lab">${esc(t('end'))}</div>${timeSel('fEnd', isTbd(b) ? '10:00' : b.end)}</div></div>
     <label class="chk" id="fTbdRow" style="display:${dv && !via ? 'flex' : 'none'}"><input type="checkbox" id="fTbd" ${isTbd(b) ? 'checked' : ''} onchange="fTbdChg()"> ${esc(t('tbd'))}</label>
     <div id="fDrvRow" style="display:${r && r.shared ? 'block' : 'none'}"><div class="lab">${esc(t('driver'))}</div><input class="in" id="fDrv" value="${esc(b.driver || (S.me ? S.me.label : ''))}"></div>
-    <div class="lab" id="fDestL">${esc(isRoom ? t('topic') : dv ? t('what') : t('dest'))}</div><input class="in" id="fDest" value="${esc(b.dest || '')}" placeholder="${esc(t('destPh'))}">
+    <div class="lab" id="fDestL">${esc(isRoom ? t('topic') : dv ? t('what') : t('dest'))}</div><input class="in" id="fDest" value="${esc(b.dest || '')}" placeholder="${esc(t(isRoom ? 'phTopic' : dv ? 'phWhat' : 'phDest'))}">
     <div id="fLinkRow" style="display:${isRoom ? 'none' : 'block'}"><div class="lab">${esc(t('link'))}</div><input class="in" id="fLink" type="url" inputmode="url" value="${esc(b.link || '')}" placeholder="https://maps.app.goo.gl/…"></div>
     <div class="err" id="err"></div>
     <div class="row2"><button class="btn sec" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="btn pri" id="fGo" onclick="submitForm('${editId || ''}')">${esc(editId ? t('save') : t('book'))}</button></div>`);
@@ -373,6 +373,7 @@ function setFK(k) {
   $('fTbdRow').style.display = k === 'delivery' ? 'flex' : 'none';
   if (k !== 'delivery') $('fTbd').checked = false;
   $('fDestL').textContent = k === 'delivery' ? t('what') : t('dest');
+  $('fDest').placeholder = k === 'delivery' ? t('phWhat') : t('phDest');
   fTbdChg();
 }
 function fTbdChg() { const on = $('fTbd') && $('fTbd').checked; ['fStartH', 'fStartM', 'fEndH', 'fEndM'].forEach(id => { $(id).disabled = on || !!$('sheet').dataset.via; }); }

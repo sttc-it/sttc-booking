@@ -42,7 +42,7 @@ header{background:var(--p);color:#fff;padding:10px 14px 8px;position:sticky;top:
 .col.past{background:repeating-linear-gradient(var(--ln) 0 1px,#F1EFE8 1px var(--hh))}
 .bk{position:absolute;left:2px;right:2px;text-align:left;background:var(--pl);color:var(--p2);border-radius:6px;padding:2px 4px;font-size:10.5px;line-height:1.25;overflow:hidden;border-left:3px solid var(--p);cursor:pointer}
 .bk.mine{background:#E8D2EA}.bk.test{background:repeating-linear-gradient(135deg,#F3E3F4 0 6px,#FBF4FB 6px 12px)}
-.bk.dv{background:#fff;border:1px dashed #9A4D9E;border-left:3px dashed #9A4D9E;left:auto;width:42%;right:2px;z-index:2}
+.bk.dv{background:#fff;border:1px dashed #9A4D9E;border-left:3px dashed #9A4D9E;z-index:2}
 .bk b{font-weight:700}
 .now{position:absolute;left:0;right:0;height:2px;background:#D93036;z-index:3;pointer-events:none}
 .hint{font-size:11px;color:var(--mu);text-align:center;padding:4px 12px}
@@ -106,7 +106,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P2.6';
+const PAGE_VERSION = 'P2.8';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -115,7 +115,7 @@ const T = {
     pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
     dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', phDest:'กรุณากรอกรายละเอียดการจอง', phTopic:'กรุณากรอกหัวข้อการประชุม', phWhat:'กรุณากรอกรายละเอียดการส่งของ', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
     cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
-    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป', withDv:'ฝากไปพร้อมกับ',
+    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป', withDv:'ฝากไปพร้อมกับ', nJobs:'{n} งาน', grpH:'📦 งานส่งของช่วงเวลานี้',
     by:'จองโดย', openMap:'🌏 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
     regH:'ลงทะเบียนครั้งแรก', regTxt:'ใส่ชื่อเล่นภาษาอังกฤษ และเลือกแผนก (ครั้งเดียว)', nick:'ชื่อเล่น (ภาษาอังกฤษ)', dept:'แผนก', regGo:'ลงทะเบียน',
     booked:'✅ จองแล้ว', savedT:'✅ บันทึกแล้ว', cancelled:'ยกเลิกแล้ว', joinedT:'🙋 ร่วมทริปแล้ว', leftT:'ถอนตัวแล้ว', free:'ว่าง',
@@ -126,7 +126,7 @@ const T = {
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
     dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', phDest:'Please enter the booking details', phTopic:'Please enter the meeting topic', phWhat:'Please enter the delivery details', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
     cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
-    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip', withDv:'Along with',
+    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip', withDv:'Along with', nJobs:'{n} jobs', grpH:'📦 Deliveries in this time slot',
     by:'Booked by', openMap:'🌏 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
     regH:'First-time registration', regTxt:'Your nickname in English and your department (once only)', nick:'Nickname (English)', dept:'Department', regGo:'Register',
     booked:'✅ Booked', savedT:'✅ Saved', cancelled:'Cancelled', joinedT:'🙋 Joined', leftT:'Left the trip', free:'Free',
@@ -137,7 +137,7 @@ const T = {
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
     dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', phDest:'予約の詳細を入力してください', phTopic:'会議の内容を入力してください', phWhat:'配送の詳細を入力してください', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
     cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
-    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便', withDv:'同送',
+    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便', withDv:'同送', nJobs:'{n}件', grpH:'📦 この時間帯の配送',
     by:'予約者', openMap:'🌏 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
     regH:'初回登録', regTxt:'英語のニックネームと部署を登録してください（1回のみ）', nick:'ニックネーム（英字）', dept:'部署', regGo:'登録する',
     booked:'✅ 予約しました', savedT:'✅ 保存しました', cancelled:'キャンセルしました', joinedT:'🙋 相乗りしました', leftT:'相乗りをやめました', free:'空き',
@@ -154,6 +154,41 @@ const $ = id => document.getElementById(id);
 const t = k => (T[L] && T[L][k]) || T.en[k] || k;
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const toMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+/* Deliveries in one column that overlap each other become one group {group:[…], start, end} */
+function groupDeliv(list) {
+  const out = list.filter(b => b.kind !== 'delivery'), dv = list.filter(b => b.kind === 'delivery').sort((a, b) => toMin(a.start) - toMin(b.start));
+  let cur = null;
+  const flush = () => { if (cur) out.push(cur.group.length > 1 ? cur : cur.group[0]); cur = null; };
+  dv.forEach(b => {
+    if (cur && toMin(b.start) < toMin(cur.end)) { cur.group.push(b); if (toMin(b.end) > toMin(cur.end)) cur.end = b.end; }
+    else { flush(); cur = { id: 'G' + b.id, kind: 'delivery', start: b.start, end: b.end, group: [b] }; }
+  });
+  flush();
+  return out;
+}
+function showGroup(ids) {
+  const list = ids.split(',').map(id => S.bks.find(x => x.id === id)).filter(Boolean);
+  const stI = b => (b.test ? '🧪' : '') + (b.status === 'pending' ? '⏳' : b.status === 'accepted' ? '✅' : b.status === 'declined' ? '❌' : '');
+  openSheet(`<h3>${esc(t('grpH'))} <small style="color:var(--mu);font-weight:400">${esc(t('nJobs').replace('{n}', list.length))}</small></h3>
+    ${list.map(b => `<div class="stop" style="cursor:pointer" onclick="showBk('${b.id}')"><b>${esc(b.start)}–${esc(b.end)}</b> ${stI(b)}<br>${esc(b.dest)}<br>
+      <span style="color:var(--mu);font-size:12px">${esc(b.name)}${b.mine ? ' · ✏️' : ''}</span><span style="float:right;color:var(--p)">›</span></div>`).join('')}
+    <button class="btn sec" style="background:transparent;margin-top:8px" onclick="closeSheet()">${esc(t('cancel'))}</button>`);
+}
+/* Bookings in one column that overlap in time get lanes side by side: {id: {i: lane, n: lanes in its group}} */
+function lanes(list) {
+  const out = {}, items = list.slice().sort((a, b) => toMin(a.start) - toMin(b.start) || (a.kind === 'delivery') - (b.kind === 'delivery'));
+  let group = [], ends = [], groupEnd = -1;
+  const close = () => { group.forEach(id => { out[id].n = ends.length; }); group = []; ends = []; };
+  items.forEach(b => {
+    const s0 = toMin(b.start), e0 = Math.max(toMin(b.end), s0 + 1);
+    if (s0 >= groupEnd) { close(); groupEnd = -1; }
+    let i = ends.findIndex(e => e <= s0);
+    if (i < 0) { i = ends.length; ends.push(e0); } else ends[i] = e0;
+    out[b.id] = { i, n: 1 }; group.push(b.id); groupEnd = Math.max(groupEnd, e0);
+  });
+  close();
+  return out;
+}
 const hm = m => ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + (m % 60)).slice(-2);
 const dObj = s => new Date(s + 'T00:00:00');
 const iso = d => d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
@@ -296,12 +331,22 @@ function draw() {
   cols.forEach(r => {
     head += `<div class="colh">${esc(r.title)}<small>${esc(drv(r) || (r.shared ? '—' : ''))}</small></div>`;
     let blocks = '';
-    timed.filter(b => b.car === r.id).forEach(b => {
+    const items = groupDeliv(timed.filter(b => b.car === r.id)), lane = lanes(items);
+    items.forEach(b => {
+      if (b.group) {                                                                 // several deliveries at the same time: one box with the count
+        const top = px(toMin(b.start)), hgt = Math.max(18, px(toMin(b.end)) - top - 2), L = lane[b.id], w = 100 / L.n;
+        const pend = b.group.some(x => x.status === 'pending'), mine = b.group.some(x => x.mine);
+        blocks += `<div class="bk dv${mine ? ' mine' : ''}" style="top:${top}px;height:${hgt}px;left:calc(${L.i * w}% + 2px);width:calc(${w}% - 4px);right:auto" onclick="event.stopPropagation();showGroup('${b.group.map(x => x.id).join(',')}')">
+          <b>📦 ${esc(t('nJobs').replace('{n}', b.group.length))}</b> ${pend ? '⏳' : ''}<br>${esc(b.start)}–${esc(b.end)}</div>`;
+        return;
+      }
       const top = px(toMin(b.start)), hgt = Math.max(18, px(toMin(b.end)) - top - 2);
+      const L = lane[b.id], w = 100 / L.n;                                          // overlapping bookings sit side by side
       const st = (b.test ? '🧪' : '') + (b.status === 'pending' ? '⏳' : b.status === 'accepted' ? '✅' : b.status === 'declined' ? '❌' : '');
       const cls = 'bk' + (b.kind === 'delivery' ? ' dv' : '') + (b.mine ? ' mine' : '') + (b.test ? ' test' : '');
-      blocks += `<div class="${cls}" style="top:${top}px;height:${hgt}px" onclick="event.stopPropagation();showBk('${b.id}')">
-        <b>${b.kind === 'delivery' ? '📦 ' : ''}${esc(b.start)}–${esc(b.end)}</b> ${st}<br>${esc(b.dest)}${b.riders.length ? ' 👥' + b.riders.length : ''}<br><span style="opacity:.7">${esc(b.name)}</span></div>`;
+      blocks += `<div class="${cls}" style="top:${top}px;height:${hgt}px;left:calc(${L.i * w}% + 2px);width:calc(${w}% - 4px);right:auto" onclick="event.stopPropagation();showBk('${b.id}')">
+        ${L.n >= 3 ? `<b>${b.kind === 'delivery' ? '📦' : '🚗'}</b><br>${st}`                                     // 3+ side by side: too narrow for text, tap for details
+          : `<b>${b.kind === 'delivery' ? '📦 ' : ''}${esc(b.start)}–${esc(b.end)}</b> ${st}<br>${esc(b.dest)}${b.riders.length ? ' 👥' + b.riders.length : ''}<br><span style="opacity:.7">${esc(b.name)}</span>`}</div>`;
     });
     if (day === S.today && cutoff >= h0 * 60 && cutoff <= h1 * 60) blocks += `<div class="now" style="top:${px(cutoff)}px"></div>`;
     body += `<div class="col${isPastDay ? ' past' : ''}" style="height:${(h1 - h0) * hh}px" onclick="tapCol(event,'${r.id}',${h0})">${blocks}</div>`;

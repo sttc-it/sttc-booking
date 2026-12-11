@@ -106,7 +106,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P2.5';
+const PAGE_VERSION = 'P2.6';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -115,7 +115,7 @@ const T = {
     pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
     dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', phDest:'กรุณากรอกรายละเอียดการจอง', phTopic:'กรุณากรอกหัวข้อการประชุม', phWhat:'กรุณากรอกรายละเอียดการส่งของ', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
     cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
-    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป',
+    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป', withDv:'ฝากไปพร้อมกับ',
     by:'จองโดย', openMap:'🌏 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
     regH:'ลงทะเบียนครั้งแรก', regTxt:'ใส่ชื่อเล่นภาษาอังกฤษ และเลือกแผนก (ครั้งเดียว)', nick:'ชื่อเล่น (ภาษาอังกฤษ)', dept:'แผนก', regGo:'ลงทะเบียน',
     booked:'✅ จองแล้ว', savedT:'✅ บันทึกแล้ว', cancelled:'ยกเลิกแล้ว', joinedT:'🙋 ร่วมทริปแล้ว', leftT:'ถอนตัวแล้ว', free:'ว่าง',
@@ -126,7 +126,7 @@ const T = {
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
     dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', phDest:'Please enter the booking details', phTopic:'Please enter the meeting topic', phWhat:'Please enter the delivery details', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
     cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
-    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip',
+    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip', withDv:'Along with',
     by:'Booked by', openMap:'🌏 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
     regH:'First-time registration', regTxt:'Your nickname in English and your department (once only)', nick:'Nickname (English)', dept:'Department', regGo:'Register',
     booked:'✅ Booked', savedT:'✅ Saved', cancelled:'Cancelled', joinedT:'🙋 Joined', leftT:'Left the trip', free:'Free',
@@ -137,7 +137,7 @@ const T = {
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
     dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', phDest:'予約の詳細を入力してください', phTopic:'会議の内容を入力してください', phWhat:'配送の詳細を入力してください', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
     cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
-    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便',
+    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便', withDv:'同送',
     by:'予約者', openMap:'🌏 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
     regH:'初回登録', regTxt:'英語のニックネームと部署を登録してください（1回のみ）', nick:'ニックネーム（英字）', dept:'部署', regGo:'登録する',
     booked:'✅ 予約しました', savedT:'✅ 保存しました', cancelled:'キャンセルしました', joinedT:'🙋 相乗りしました', leftT:'相乗りをやめました', free:'空き',
@@ -382,10 +382,11 @@ function openForm(b, editId) {
   const opts = S.res.filter(x => isRoom ? x.type === 'room' : x.type === 'car').map(x => `<option value="${x.id}" ${x.id === r.id ? 'selected' : ''}>${esc(x.title)}${drv(x) ? ' · ' + esc(drv(x)) : ''}</option>`).join('');
   openSheet(`<h3>${esc(editId ? t('edit') : isRoom ? t('bookRoom') : t('bookCar'))}${editId ? ' <small style="color:var(--mu);font-weight:400">' + esc(editId) + '</small>' : ''}</h3>
     ${!isRoom && !editId && !via ? `<div class="seg" id="fKind"><button class="${dv ? '' : 'on'}" onclick="setFK('trip')">${esc(t('trip'))}</button><button class="${dv ? 'on' : ''}" onclick="setFK('delivery')">${esc(t('deliv'))}</button></div>` : ''}
-    ${via ? `<div class="pill" style="background:var(--pl);color:var(--p2);margin-top:4px">🔗 ${esc(t('withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</div>` : ''}
+    ${via ? `<div class="pill" style="background:var(--pl);color:var(--p2);margin-top:4px">🔗 ${esc(t(via.kind === 'delivery' ? 'withDv' : 'withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</div>` : ''}
     <div class="lab">${esc(t('res'))}</div><select class="sel" id="fRes" ${lock ? 'disabled' : ''} onchange="fResChg()">${opts}</select>
     <div class="lab">${esc(t('date'))}</div><input class="in" type="date" id="fDate" min="${S.today}" value="${esc(b.date)}" ${lock ? 'disabled' : ''}>
-    <div class="two"><div><div class="lab">${esc(t('start'))}</div>${timeSel('fStart', isTbd(b) ? '09:00' : b.start)}</div>
+    ${via && isTbd(via) ? `<div class="lab">⏰</div><div class="pill" style="display:inline-block">${esc(t('tbd'))}</div>` : ''}
+    <div class="two" style="display:${via && isTbd(via) ? 'none' : 'flex'}"><div><div class="lab">${esc(t('start'))}</div>${timeSel('fStart', isTbd(b) ? '09:00' : b.start)}</div>
       <div><div class="lab">${esc(t('end'))}</div>${timeSel('fEnd', isTbd(b) ? '10:00' : b.end)}</div></div>
     <label class="chk" id="fTbdRow" style="display:${dv && !via ? 'flex' : 'none'}"><input type="checkbox" id="fTbd" ${isTbd(b) ? 'checked' : ''} onchange="fTbdChg()"> ${esc(t('tbd'))}</label>
     <div id="fDrvRow" style="display:${r && r.shared ? 'block' : 'none'}"><div class="lab">${esc(t('driver'))}</div><input class="in" id="fDrv" value="${esc(b.driver || (S.me ? S.me.label : ''))}"></div>
@@ -479,7 +480,8 @@ function fResChg() { const r = resOf($('fRes').value); $('fDrvRow').style.displa
 
 async function submitForm(editId) {
   const dv = $('sheet').dataset.kind === 'delivery', via = $('sheet').dataset.via;
-  const tbd = dv && $('fTbd').checked;
+  const viaB = via ? S.bks.find(x => x.id === via) : null;
+  const tbd = dv && ($('fTbd').checked || !!(viaB && isTbd(viaB)));
   const b = { car: $('fRes').value, date: $('fDate').value, start: tbd ? 'TBD' : timeVal('fStart'), end: tbd ? 'TBD' : timeVal('fEnd'),
     dest: $('fDest').value.trim(), link: $('fLink') ? $('fLink').value.trim() : '', driver: '', kind: dv ? 'delivery' : 'trip', via };
   const r = resOf(b.car);
@@ -530,6 +532,8 @@ function showBk(id) {
     ? `<div class="sub" style="margin-top:10px">🙋 ${esc(t('joined'))}</div><button class="btn sec" onclick="doLeave('${b.id}')">${esc(t('leave'))}</button>`
     : `<div class="row2"><div style="flex:1"><button class="btn pri" onclick="askJoin('${b.id}')">${esc(t('join'))}</button><div class="sub">${esc(t('joinSub'))}</div></div>
        <div style="flex:1"><button class="btn sec" onclick="sendWith('${b.id}')">${esc(t('send'))}</button><div class="sub">${esc(t('sendSub'))}</div></div></div>`;
+  else if (r && r.type === 'car' && b.kind === 'delivery' && (isTbd(b) || b.date >= S.today))   // 📦 someone's delivery: send mine along with it
+    acts = `<button class="btn pri" onclick="sendWith('${b.id}')">${esc(t('send'))}</button><div class="sub">${esc(t('sendSub'))}</div>`;
   openSheet(`<h3>${b.kind === 'delivery' ? '📦 ' : ''}${esc(r ? r.title : b.car)} <small style="color:var(--mu);font-weight:400">${esc(drv(r))}</small></h3>
     <div class="kv">
       <div><span>📅</span><span>${esc(fmtDate(b.date))}</span></div>
@@ -537,7 +541,7 @@ function showBk(id) {
       ${b.stops && b.stops.length >= 2
         ? `<div><span>${b.kind === 'delivery' ? '📦' : '📍'}</span><span><b>${esc(t(b.kind === 'delivery' ? 'multiD' : 'multi').replace(/^\S+ /, ''))} (${b.stops.length})</b><span class="stopsV">${b.stops.map(x => `<div><b style="color:var(--mu)">${esc(x.t)}</b><span style="flex:1">${esc(x.p)}</span>${x.l ? `<a href="${esc(x.l)}" target="_blank" rel="noopener">🌏 ${esc(t('mapS'))}</a>` : ''}</div>`).join('')}</span></span></div>`
         : `<div><span>${isRoom ? '📝' : b.kind === 'delivery' ? '📦' : '📍'}</span><span>${esc(b.dest)}</span></div>`}
-      ${via ? `<div><span>🔗</span><span>${esc(t('withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</span></div>` : ''}
+      ${via ? `<div><span>🔗</span><span>${esc(t(via.kind === 'delivery' ? 'withDv' : 'withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</span></div>` : ''}
       ${b.driver ? `<div><span>🧑‍✈️</span><span>${esc(b.driver)}</span></div>` : ''}
       <div><span>👤</span><span>${esc(t('by'))}: ${esc(b.name)}</span></div>
       ${b.riders.length ? `<div><span>👥</span><span>${esc(t('riders'))}: ${b.riders.map(x => esc(x.name) + (x.note ? ' <span style="color:var(--mu)">— ' + esc(x.note) + '</span>' : '')).join(', ')}</span></div>` : ''}

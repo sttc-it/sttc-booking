@@ -106,7 +106,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P2.3';
+const PAGE_VERSION = 'P2.5';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -120,7 +120,7 @@ const T = {
     regH:'ลงทะเบียนครั้งแรก', regTxt:'ใส่ชื่อเล่นภาษาอังกฤษ และเลือกแผนก (ครั้งเดียว)', nick:'ชื่อเล่น (ภาษาอังกฤษ)', dept:'แผนก', regGo:'ลงทะเบียน',
     booked:'✅ จองแล้ว', savedT:'✅ บันทึกแล้ว', cancelled:'ยกเลิกแล้ว', joinedT:'🙋 ร่วมทริปแล้ว', leftT:'ถอนตัวแล้ว', free:'ว่าง',
     eTime:'เวลาจบต้องหลังเวลาเริ่มค่ะ', ePast:'เวลานี้ผ่านไปแล้วค่ะ', eDest:'กรุณาใส่รายละเอียดค่ะ', eDriver:'กรุณาใส่ชื่อคนขับค่ะ', eClash:'ช่วงเวลานี้ถูกจองแล้ว', eNick:'ชื่อเล่นต้องเป็นตัวอักษรภาษาอังกฤษ 2–20 ตัว', eDept:'กรุณาเลือกแผนก',
-    eLink:'ลิงก์ต้องขึ้นต้นด้วย http', multi:'📍 ไปหลายที่', addStop:'＋ เพิ่มที่', stopPh:'ที่ไหน / ทำอะไร', stopLink:'ลิงก์แผนที่ (ถ้ามี)', stopN:'ที่', mapS:'แผนที่', eStopT:'กรุณาใส่เวลาของแต่ละที่ ให้อยู่ในช่วงเวลาที่จอง', maxStops:'ใส่ได้สูงสุด 5 ที่', eNet:'เชื่อมต่อไม่ได้ กรุณาลองใหม่', eLogin:'กรุณาปิดแล้วเปิดหน้านี้ใหม่จากไลน์', eGone:'ไม่พบการจองนี้ อาจถูกยกเลิกไปแล้ว', eOwner:'แก้ได้เฉพาะการจองของตัวเองค่ะ', eGen:'ทำรายการไม่สำเร็จ', retry:'ลองใหม่',
+    eLink:'ลิงก์ต้องขึ้นต้นด้วย http', multi:'📍 ไปหลายที่', multiD:'📦 ส่งหลายที่', stopPhD:'ส่งอะไร ไปที่ไหน', stopOpt:'เวลา (ไม่บังคับ)', addStop:'＋ เพิ่มที่', stopPh:'ที่ไหน / ทำอะไร', stopLink:'ลิงก์แผนที่ (ถ้ามี)', stopN:'ที่', mapS:'แผนที่', eStopT:'กรุณาใส่เวลาของแต่ละที่ ให้อยู่ในช่วงเวลาที่จอง', maxStops:'ใส่ได้สูงสุด 5 ที่', eNet:'เชื่อมต่อไม่ได้ กรุณาลองใหม่', eLogin:'กรุณาปิดแล้วเปิดหน้านี้ใหม่จากไลน์', eGone:'ไม่พบการจองนี้ อาจถูกยกเลิกไปแล้ว', eOwner:'แก้ได้เฉพาะการจองของตัวเองค่ะ', eGen:'ทำรายการไม่สำเร็จ', retry:'ลองใหม่',
     wd:['อา','จ','อ','พ','พฤ','ศ','ส'] },
   en: { cars:'🚗 Cars', rooms:'🏢 Meeting rooms', test:'🧪 Trial mode — bookings made here are marked "test" and drivers are not notified', tapHint:'Tap an empty slot to book · tap a booking for details',
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
@@ -131,7 +131,7 @@ const T = {
     regH:'First-time registration', regTxt:'Your nickname in English and your department (once only)', nick:'Nickname (English)', dept:'Department', regGo:'Register',
     booked:'✅ Booked', savedT:'✅ Saved', cancelled:'Cancelled', joinedT:'🙋 Joined', leftT:'Left the trip', free:'Free',
     eTime:'End time must be after start time', ePast:'That time has passed', eDest:'Please add the details', eDriver:'Please add the driver name', eClash:'This time is already booked', eNick:'Nickname: 2–20 English letters', eDept:'Please choose a department',
-    eLink:'The link must start with http', multi:'📍 Multiple stops', addStop:'＋ Add a stop', stopPh:'Where / what', stopLink:'Map link (optional)', stopN:'Stop', mapS:'Map', eStopT:'Please give each stop a time within the booked time', maxStops:'Up to 5 stops', eNet:'Could not connect. Please try again', eLogin:'Please close and reopen this page from LINE', eGone:'Booking not found (it may have been cancelled)', eOwner:'You can only change your own bookings', eGen:'Something went wrong', retry:'Try again',
+    eLink:'The link must start with http', multi:'📍 Multiple stops', multiD:'📦 Several drop-offs', stopPhD:'What, and where to', stopOpt:'Time (optional)', addStop:'＋ Add a stop', stopPh:'Where / what', stopLink:'Map link (optional)', stopN:'Stop', mapS:'Map', eStopT:'Please give each stop a time within the booked time', maxStops:'Up to 5 stops', eNet:'Could not connect. Please try again', eLogin:'Please close and reopen this page from LINE', eGone:'Booking not found (it may have been cancelled)', eOwner:'You can only change your own bookings', eGen:'Something went wrong', retry:'Try again',
     wd:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'] },
   ja: { cars:'🚗 社用車', rooms:'🏢 会議室', test:'🧪 試行モード — このページの予約は「テスト」表示になり、ドライバーには通知されません', tapHint:'空いている枠をタップして予約 · 予約をタップで詳細',
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
@@ -142,7 +142,7 @@ const T = {
     regH:'初回登録', regTxt:'英語のニックネームと部署を登録してください（1回のみ）', nick:'ニックネーム（英字）', dept:'部署', regGo:'登録する',
     booked:'✅ 予約しました', savedT:'✅ 保存しました', cancelled:'キャンセルしました', joinedT:'🙋 相乗りしました', leftT:'相乗りをやめました', free:'空き',
     eTime:'終了は開始より後にしてください', ePast:'その時間は過ぎています', eDest:'内容を入力してください', eDriver:'運転手の名前を入力してください', eClash:'この時間は予約済みです', eNick:'英字2〜20文字で入力してください', eDept:'部署を選んでください',
-    eLink:'リンクは http で始めてください', multi:'📍 複数の行き先', addStop:'＋ 行き先を追加', stopPh:'行き先・内容', stopLink:'地図リンク（任意）', stopN:'行き先', mapS:'地図', eStopT:'各行き先の時刻を予約時間内で入力してください', maxStops:'最大5か所まで', eNet:'接続できません。もう一度お試しください', eLogin:'LINEからこのページを開き直してください', eGone:'予約が見つかりません（キャンセル済みの可能性）', eOwner:'自分の予約のみ変更できます', eGen:'処理できませんでした', retry:'再試行',
+    eLink:'リンクは http で始めてください', multi:'📍 複数の行き先', multiD:'📦 複数の届け先', stopPhD:'配送物と届け先', stopOpt:'時刻（任意）', addStop:'＋ 行き先を追加', stopPh:'行き先・内容', stopLink:'地図リンク（任意）', stopN:'行き先', mapS:'地図', eStopT:'各行き先の時刻を予約時間内で入力してください', maxStops:'最大5か所まで', eNet:'接続できません。もう一度お試しください', eLogin:'LINEからこのページを開き直してください', eGone:'予約が見つかりません（キャンセル済みの可能性）', eOwner:'自分の予約のみ変更できます', eGen:'処理できませんでした', retry:'再試行',
     wd:['日','月','火','水','木','金','土'] }
 };
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -378,7 +378,7 @@ function openForm(b, editId) {
   const via = b.via ? S.bks.find(x => x.id === b.via) : null;
   const dv = b.kind === 'delivery';
   const lock = !!via;
-  const multi = !dv && !via && Array.isArray(b.stops) && b.stops.length >= 2;
+  const multi = !isRoom && Array.isArray(b.stops) && b.stops.length >= 2;
   const opts = S.res.filter(x => isRoom ? x.type === 'room' : x.type === 'car').map(x => `<option value="${x.id}" ${x.id === r.id ? 'selected' : ''}>${esc(x.title)}${drv(x) ? ' · ' + esc(drv(x)) : ''}</option>`).join('');
   openSheet(`<h3>${esc(editId ? t('edit') : isRoom ? t('bookRoom') : t('bookCar'))}${editId ? ' <small style="color:var(--mu);font-weight:400">' + esc(editId) + '</small>' : ''}</h3>
     ${!isRoom && !editId && !via ? `<div class="seg" id="fKind"><button class="${dv ? '' : 'on'}" onclick="setFK('trip')">${esc(t('trip'))}</button><button class="${dv ? 'on' : ''}" onclick="setFK('delivery')">${esc(t('deliv'))}</button></div>` : ''}
@@ -389,7 +389,7 @@ function openForm(b, editId) {
       <div><div class="lab">${esc(t('end'))}</div>${timeSel('fEnd', isTbd(b) ? '10:00' : b.end)}</div></div>
     <label class="chk" id="fTbdRow" style="display:${dv && !via ? 'flex' : 'none'}"><input type="checkbox" id="fTbd" ${isTbd(b) ? 'checked' : ''} onchange="fTbdChg()"> ${esc(t('tbd'))}</label>
     <div id="fDrvRow" style="display:${r && r.shared ? 'block' : 'none'}"><div class="lab">${esc(t('driver'))}</div><input class="in" id="fDrv" value="${esc(b.driver || (S.me ? S.me.label : ''))}"></div>
-    <label class="chk" id="fMultiRow" style="display:${!isRoom && !dv && !via ? 'flex' : 'none'}"><input type="checkbox" id="fMulti" ${multi ? 'checked' : ''} onchange="fMultiChg()"> ${esc(t('multi'))}</label>
+    <label class="chk" id="fMultiRow" style="display:${!isRoom ? 'flex' : 'none'}"><input type="checkbox" id="fMulti" ${multi ? 'checked' : ''} onchange="fMultiChg()"> <span id="fMultiL">${esc(t(dv ? 'multiD' : 'multi'))}</span></label>
     <div id="fStops" style="display:none"></div>
     <div id="fOne"><div class="lab" id="fDestL">${esc(isRoom ? t('topic') : dv ? t('what') : t('dest'))}</div><input class="in" id="fDest" value="${esc(b.dest || '')}" placeholder="${esc(t(isRoom ? 'phTopic' : dv ? 'phWhat' : 'phDest'))}">
     <div id="fLinkRow" style="display:${isRoom ? 'none' : 'block'}"><div class="lab">${esc(t('link'))}</div><input class="in" id="fLink" type="url" inputmode="url" value="${esc(b.link || '')}" placeholder="https://maps.app.goo.gl/…"></div></div>
@@ -405,7 +405,8 @@ function fMultiChg(keep) {
   const on = $('fMulti').checked;
   $('fOne').style.display = on ? 'none' : 'block';
   $('fStops').style.display = on ? 'block' : 'none';
-  if (on && !keep && !document.querySelector('#fStops .stop')) addStop({ t: timeVal('fStart'), p: $('fDest').value.trim(), l: $('fLink') ? $('fLink').value.trim() : '' });
+  const tbd = $('fTbd') && $('fTbd').checked;
+  if (on && !keep && !document.querySelector('#fStops .stop')) addStop({ t: tbd ? '' : timeVal('fStart'), p: $('fDest').value.trim(), l: $('fLink') ? $('fLink').value.trim() : '' });
   drawAddBtn();
 }
 function stopTime(v) {
@@ -421,11 +422,11 @@ function addStop(x) {
   const d = document.createElement('div');
   d.className = 'stop';
   d.innerHTML = `<button class="x" onclick="this.parentNode.remove();numStops();drawAddBtn()" aria-label="remove">✕</button>
-    <div class="lab sN" style="margin-top:0"></div>${stopTime(x && x.t)}
+    <div class="lab sN" style="margin-top:0"></div><div class="sT"><div class="sub sTL" style="margin:0 0 2px;text-align:left"></div>${stopTime(x && x.t)}</div>
     <input class="in sP" placeholder="${esc(t('stopPh'))}" value="${esc((x && x.p) || '')}">
     <input class="in sL" type="url" inputmode="url" placeholder="${esc(t('stopLink'))}" value="${esc((x && x.l) || '')}">`;
   const add = $('fAddStop'); add ? box.insertBefore(d, add.parentNode) : box.appendChild(d);
-  numStops(); drawAddBtn();
+  numStops(); drawAddBtn(); stopLabels();
 }
 function numStops() { document.querySelectorAll('#fStops .stop').forEach((d, i) => { d.querySelector('.sN').textContent = t('stopN') + ' ' + (i + 1); }); }
 function drawAddBtn() {
@@ -446,22 +447,34 @@ function setFK(k) {
   document.querySelectorAll('#fKind button').forEach((x, i) => x.classList.toggle('on', (i === 1) === (k === 'delivery')));
   $('fTbdRow').style.display = k === 'delivery' ? 'flex' : 'none';
   if (k !== 'delivery') $('fTbd').checked = false;
-  $('fMultiRow').style.display = k === 'delivery' ? 'none' : 'flex';
-  if (k === 'delivery' && $('fMulti').checked) { $('fMulti').checked = false; fMultiChg(); }
+  $('fMultiL').textContent = t(k === 'delivery' ? 'multiD' : 'multi');
+  stopLabels();
   $('fDestL').textContent = k === 'delivery' ? t('what') : t('dest');
   $('fDest').placeholder = k === 'delivery' ? t('phWhat') : t('phDest');
   fTbdChg();
 }
-function fTbdChg() { const on = $('fTbd') && $('fTbd').checked; ['fStartH', 'fStartM', 'fEndH', 'fEndM'].forEach(id => { $(id).disabled = on || !!$('sheet').dataset.via; }); }
+function fTbdChg() { const on = $('fTbd') && $('fTbd').checked; ['fStartH', 'fStartM', 'fEndH', 'fEndM'].forEach(id => { $(id).disabled = on || !!$('sheet').dataset.via; }); if ($('fEndH').value === '24') $('fEndM').disabled = true; stopLabels(); }
+/* stop rows follow the kind: deliveries say "what, and where to", their times are optional, and hidden when the time is not known yet */
+function stopLabels() {
+  const dv = $('sheet').dataset.kind === 'delivery', tbd = dv && $('fTbd') && $('fTbd').checked;
+  document.querySelectorAll('#fStops .stop').forEach(d => {
+    d.querySelector('.sP').placeholder = t(dv ? 'stopPhD' : 'stopPh');
+    d.querySelector('.sT').style.display = tbd ? 'none' : 'block';
+    d.querySelector('.sTL').textContent = dv ? t('stopOpt') : '';
+  });
+}
 /* 24-hour time as two dropdowns (hour 00–23, minute 00–59): the same on every phone, any minute allowed */
 function timeSel(id, v) {
-  const [h, m] = String(v || '09:00').split(':').map(Number), pad = n => ('0' + n).slice(-2);
+  let [h, m] = String(v || '09:00').split(':').map(Number);
+  const pad = n => ('0' + n).slice(-2), isEnd = id === 'fEnd';
+  if (isEnd && h === 0 && m === 0) h = 24;                       // an end of 00:00 means midnight
   let hs = '', ms = '';
-  for (let i = 0; i < 24; i++) hs += `<option ${i === h ? 'selected' : ''}>${pad(i)}</option>`;
+  for (let i = 0; i < (isEnd ? 25 : 24); i++) hs += `<option ${i === h ? 'selected' : ''}>${pad(i)}</option>`;   // end time can be 24:00 (midnight)
   for (let i = 0; i < 60; i++) ms += `<option ${i === m ? 'selected' : ''}>${pad(i)}</option>`;
-  return `<div style="display:flex;align-items:center;gap:4px"><select class="sel" id="${id}H" style="padding:9px 4px;text-align:center">${hs}</select><b>:</b><select class="sel" id="${id}M" style="padding:9px 4px;text-align:center">${ms}</select></div>`;
+  return `<div style="display:flex;align-items:center;gap:4px"><select class="sel" id="${id}H" style="padding:9px 4px;text-align:center" onchange="h24('${id}')">${hs}</select><b>:</b><select class="sel" id="${id}M" style="padding:9px 4px;text-align:center">${ms}</select></div>`;
 }
-const timeVal = id => $(id + 'H').value + ':' + $(id + 'M').value;
+const timeVal = id => $(id + 'H').value + ':' + ($(id + 'H').value === '24' ? '00' : $(id + 'M').value);
+function h24(id) { const on = $(id + 'H').value === '24'; if (on) $(id + 'M').value = '00'; $(id + 'M').disabled = on; }
 function fResChg() { const r = resOf($('fRes').value); $('fDrvRow').style.display = r && r.shared ? 'block' : 'none'; }
 
 async function submitForm(editId) {
@@ -472,13 +485,15 @@ async function submitForm(editId) {
   const r = resOf(b.car);
   if (r && r.shared) b.driver = $('fDrv').value.trim();
   b.stops = [];
-  if (!dv && $('fMulti') && $('fMulti').checked) {
+  if ($('fMulti') && $('fMulti').checked) {
     const list = readStops();
+    if (tbd) list.forEach(x => { x.t = ''; });
     if (list.some(x => !x.p)) return localErr('eDest');
     if (list.length >= 2) {
-      if (list.some(x => !x.t || toMin(x.t) < toMin(b.start) || toMin(x.t) >= toMin(b.end))) return localErr('eStopT');
+      const bad = x => x.t ? toMin(x.t) < toMin(b.start) || toMin(x.t) >= toMin(b.end) : !dv;   // trips: every stop needs a time; deliveries: optional
+      if (list.some(bad)) return localErr('eStopT');
       if (list.some(x => x.l && !/^https?:\/\//i.test(x.l))) return localErr('eLink');
-      list.sort((a, c) => toMin(a.t) - toMin(c.t));
+      if (list.every(x => x.t)) list.sort((a, c) => toMin(a.t) - toMin(c.t));
       Object.assign(b, { stops: list, dest: list.map(x => x.p).join(' → ').slice(0, 120), link: '' });
     } else if (list.length === 1) Object.assign(b, { dest: list[0].p, link: list[0].l });
   }
@@ -520,7 +535,7 @@ function showBk(id) {
       <div><span>📅</span><span>${esc(fmtDate(b.date))}</span></div>
       <div><span>⏰</span><span>${isTbd(b) ? esc(t('tbd')) : esc(b.start + '–' + b.end)}</span></div>
       ${b.stops && b.stops.length >= 2
-        ? `<div><span>📍</span><span><b>${esc(t('multi').replace('📍 ', ''))} (${b.stops.length})</b><span class="stopsV">${b.stops.map(x => `<div><b style="color:var(--mu)">${esc(x.t)}</b><span style="flex:1">${esc(x.p)}</span>${x.l ? `<a href="${esc(x.l)}" target="_blank" rel="noopener">🌏 ${esc(t('mapS'))}</a>` : ''}</div>`).join('')}</span></span></div>`
+        ? `<div><span>${b.kind === 'delivery' ? '📦' : '📍'}</span><span><b>${esc(t(b.kind === 'delivery' ? 'multiD' : 'multi').replace(/^\S+ /, ''))} (${b.stops.length})</b><span class="stopsV">${b.stops.map(x => `<div><b style="color:var(--mu)">${esc(x.t)}</b><span style="flex:1">${esc(x.p)}</span>${x.l ? `<a href="${esc(x.l)}" target="_blank" rel="noopener">🌏 ${esc(t('mapS'))}</a>` : ''}</div>`).join('')}</span></span></div>`
         : `<div><span>${isRoom ? '📝' : b.kind === 'delivery' ? '📦' : '📍'}</span><span>${esc(b.dest)}</span></div>`}
       ${via ? `<div><span>🔗</span><span>${esc(t('withTrip'))} ${esc(via.id)} · ${esc(via.dest)}</span></div>` : ''}
       ${b.driver ? `<div><span>🧑‍✈️</span><span>${esc(b.driver)}</span></div>` : ''}

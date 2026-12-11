@@ -103,7 +103,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.9';
+const PAGE_VERSION = 'P2.0';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -252,11 +252,13 @@ function weekOf(s) { const d = dObj(s); d.setDate(d.getDate() - ((d.getDay() + 6
 const shortDate = s => { const d = dObj(s); return d.getDate() + ' ' + MONTHS[d.getMonth()].slice(0, 3) + (d.getFullYear() !== dObj(S.today).getFullYear() ? ' ' + d.getFullYear() : ''); };
 /* ◀ ▶: same weekday in the week before/after (never before today) */
 function moveWeek(n) { const d = dObj(day); d.setDate(d.getDate() + 7 * n); let s = iso(d); if (s < S.today) s = S.today; setDay(s); }
-/* 📅 button: open the phone's date picker; where that is not possible, a small sheet with a visible date box */
-function pickDay(btn) {
-  const i = btn.querySelector('input');
-  try { if (i.showPicker) { i.showPicker(); return; } } catch (e) {}
-  openSheet(`<h3>${esc(t('pick'))}</h3><input class="in" type="date" id="dayPick2" min="${S.today}" value="${day}">
+/* 📅 button: a small sheet with a visible date box (works in LINE's browser on every phone), plus quick jumps */
+function pickDay() {
+  const add = n => { const d = dObj(S.today); d.setDate(d.getDate() + n); return iso(d); };
+  const quick = [[t('wd')[dObj(add(1)).getDay()] + ' ' + dObj(add(1)).getDate(), add(1)], ['+7', add(7)], ['+14', add(14)], ['+30', add(30)]];
+  openSheet(`<h3>${esc(t('pick'))}</h3>
+    <input class="in" type="date" id="dayPick2" min="${S.today}" value="${day}" style="font-size:17px;padding:12px">
+    <div class="depts" style="margin-top:10px">${quick.map(q => `<button onclick="closeSheet();setDay('${q[1]}')">${esc(q[0])}</button>`).join('')}</div>
     <div class="row2"><button class="btn sec" onclick="closeSheet()">${esc(t('cancel'))}</button><button class="btn pri" onclick="const v=$('dayPick2').value;closeSheet();if(v)setDay(v)">OK</button></div>`);
 }
 
@@ -278,7 +280,7 @@ function draw() {
     strip += `<button class="${s === day ? 'on' : ''}${s < S.today ? ' past' : ''}" onclick="setDay('${s}')">${esc(t('wd')[d.getDay()])}<b>${d.getDate()}</b></button>`;
   }
   strip += `<button class="arr" onclick="moveWeek(1)" aria-label="next week">▶</button>`;
-  strip += `<button class="cal" style="flex:0 0 36px" onclick="pickDay(this)">📅<input type="date" id="dayPick" min="${S.today}" value="${day}" tabindex="-1" onchange="this.value&&setDay(this.value)"></button>`;
+  strip += `<button class="cal" style="flex:0 0 36px" onclick="pickDay()" aria-label="calendar">📅</button>`;
   const wkLabel = shortDate(ws) + ' – ' + shortDate(iso(we));
 
   const tbd = dayB.filter(b => isTbd(b) && resOf(b.car) && resOf(b.car).type === kind);

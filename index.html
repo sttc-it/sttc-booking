@@ -103,7 +103,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P2.0';
+const PAGE_VERSION = 'P2.1';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -146,7 +146,7 @@ const MONTHS = ['January','February','March','April','May','June','July','August
 const WD_EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 
 /* ===== State ===== */
-let L = 'th', S = { me: null, test: true, res: [], bks: [], depts: [], today: '' }, kind = 'car', day = '', idToken = '', pending = null;
+let L = 'th', S = { me: null, test: false, res: [], bks: [], depts: [], today: '' }, kind = 'car', day = '', idToken = '', pending = null;
 const $ = id => document.getElementById(id);
 const t = k => (T[L] && T[L][k]) || T.en[k] || k;
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));

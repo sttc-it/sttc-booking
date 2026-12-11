@@ -106,7 +106,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P2.8';
+const PAGE_VERSION = 'P2.9';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -115,7 +115,7 @@ const T = {
     pick:'เลือกวัน', tbdH:'📦 ส่งของ ยังไม่ระบุเวลา', book:'จอง', bookCar:'จองรถ', bookRoom:'จองห้องประชุม', edit:'แก้ไขการจอง', trip:'🚗 ใช้รถ', deliv:'📦 ส่งของ', res:'รถ / ห้อง', date:'วันที่', start:'เริ่ม', end:'ถึง', tbd:'ยังไม่ระบุเวลา',
     dest:'สถานที่ / รายละเอียด', topic:'หัวข้อประชุม', what:'ส่งอะไร ไปที่ไหน', phDest:'กรุณากรอกรายละเอียดการจอง', phTopic:'กรุณากรอกหัวข้อการประชุม', phWhat:'กรุณากรอกรายละเอียดการส่งของ', link:'ลิงก์แผนที่ (ถ้ามี)', driver:'ชื่อคนขับ', destPh:'เช่น ประชุมลูกค้า Toyota บางพลี', save:'บันทึก', cancel:'ปิด',
     cancelBk:'ยกเลิกการจอง', sureCancel:'ยืนยันยกเลิกการจองนี้?', yesCancel:'ใช่ ยกเลิก', back:'กลับ', join:'🙋 ร่วมทริป', joinSub:'นั่งรถคันนี้ไปด้วย', send:'📦 ฝากของ', sendSub:'ส่งของ/เอกสารไปกับรถคันนี้',
-    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป', withDv:'ฝากไปพร้อมกับ', nJobs:'{n} งาน', grpH:'📦 งานส่งของช่วงเวลานี้',
+    leave:'ถอนตัวจากทริป', joinNote:'จุดรับ / หมายเหตุ (ถ้ามี)', joinNotePh:'เช่น ขอลงที่บางนา', joinGo:'ยืนยันร่วมทริป', joined:'คุณร่วมทริปนี้แล้ว', riders:'ผู้ร่วมเดินทาง', withTrip:'ไปกับทริป', withDv:'ฝากไปพร้อมกับ', nJobs:'{n} งาน', swap:'🔄 ขอสลับ', swapSub:'แลกรถหรือเวลากับการจองนี้', swapH:'🔄 ขอสลับการจอง', swapMine:'การจองของคุณที่จะนำมาแลก', swapWhat:'จะสลับอะไร', mCar:'🚗 รถ', mRoom:'🏢 ห้อง', mTime:'⏰ เวลา', mBoth:'🔄 ทั้งคู่', you:'คุณ', after:'หลังสลับ', swapGo:'ส่งคำขอ', swapSent:'ส่งคำขอแล้ว รออีกฝ่ายตอบในไลน์', noMine:'คุณยังไม่มีการจองที่จะนำมาแลก (ต้องเป็นรถกับรถ หรือห้องกับห้อง)', w_clash:'สลับแบบนี้ไม่ได้ เพราะชนกับการจองอื่น', w_tbd:'งานที่ยังไม่ระบุเวลา สลับได้แค่รถ', w_same:'สลับแบบนี้แล้วไม่มีอะไรเปลี่ยน', w_type:'สลับรถกับห้องไม่ได้', w_past:'สลับการจองที่ผ่านไปแล้วไม่ได้', w_own:'สลับกับการจองของตัวเองไม่ได้', w_nobody:'การจองนี้ไม่ได้ทำผ่านไลน์ จึงส่งคำขอไม่ได้', w_gone:'ไม่พบการจอง', w_mode:'กรุณาเลือกว่าจะสลับอะไร', grpH:'📦 งานส่งของช่วงเวลานี้',
     by:'จองโดย', openMap:'🌏 เปิดแผนที่', stP:'⏳ รอคนขับรับงาน', stA:'✅ คนขับรับงานแล้ว', stD:'❌ คนขับปฏิเสธ', testTag:'🧪 ทดสอบ',
     regH:'ลงทะเบียนครั้งแรก', regTxt:'ใส่ชื่อเล่นภาษาอังกฤษ และเลือกแผนก (ครั้งเดียว)', nick:'ชื่อเล่น (ภาษาอังกฤษ)', dept:'แผนก', regGo:'ลงทะเบียน',
     booked:'✅ จองแล้ว', savedT:'✅ บันทึกแล้ว', cancelled:'ยกเลิกแล้ว', joinedT:'🙋 ร่วมทริปแล้ว', leftT:'ถอนตัวแล้ว', free:'ว่าง',
@@ -126,7 +126,7 @@ const T = {
     pick:'Pick a date', tbdH:'📦 Deliveries, time TBD', book:'Book', bookCar:'Book a car', bookRoom:'Book a room', edit:'Edit booking', trip:'🚗 Trip', deliv:'📦 Delivery', res:'Car / room', date:'Date', start:'Start', end:'End', tbd:'Time TBD',
     dest:'Destination / details', topic:'Meeting topic', what:'What, and where to', phDest:'Please enter the booking details', phTopic:'Please enter the meeting topic', phWhat:'Please enter the delivery details', link:'Map link (optional)', driver:'Driver name', destPh:'e.g. Meeting at Toyota Bangphli', save:'Save', cancel:'Close',
     cancelBk:'Cancel booking', sureCancel:'Cancel this booking?', yesCancel:'Yes, cancel', back:'Back', join:'🙋 Join trip', joinSub:'Ride in this car', send:'📦 Send item', sendSub:'Send items/documents with this car',
-    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip', withDv:'Along with', nJobs:'{n} jobs', grpH:'📦 Deliveries in this time slot',
+    leave:'Leave trip', joinNote:'Pick-up / note (optional)', joinNotePh:'e.g. drop me at Bangna', joinGo:'Join this trip', joined:'You joined this trip', riders:'Riders', withTrip:'With trip', withDv:'Along with', nJobs:'{n} jobs', swap:'🔄 Ask to swap', swapSub:'Trade car or time with this booking', swapH:'🔄 Swap request', swapMine:'Your booking to trade', swapWhat:'What to swap', mCar:'🚗 Car', mRoom:'🏢 Room', mTime:'⏰ Time', mBoth:'🔄 Both', you:'You', after:'After the swap', swapGo:'Send request', swapSent:'Request sent. They will answer in LINE.', noMine:'You have no booking to trade (car with car, or room with room)', w_clash:'Not possible: it would clash with another booking', w_tbd:'A delivery with no time can only swap cars', w_same:'Nothing would change', w_type:'A car and a room cannot be swapped', w_past:'Past bookings cannot be swapped', w_own:'You cannot swap with your own booking', w_nobody:'This booking was not made in LINE, so no request can be sent', w_gone:'Booking not found', w_mode:'Please choose what to swap', grpH:'📦 Deliveries in this time slot',
     by:'Booked by', openMap:'🌏 Open map', stP:'⏳ Waiting for driver', stA:'✅ Driver accepted', stD:'❌ Driver declined', testTag:'🧪 Test',
     regH:'First-time registration', regTxt:'Your nickname in English and your department (once only)', nick:'Nickname (English)', dept:'Department', regGo:'Register',
     booked:'✅ Booked', savedT:'✅ Saved', cancelled:'Cancelled', joinedT:'🙋 Joined', leftT:'Left the trip', free:'Free',
@@ -137,7 +137,7 @@ const T = {
     pick:'日付を選択', tbdH:'📦 配送（時間未定）', book:'予約', bookCar:'車の予約', bookRoom:'会議室の予約', edit:'予約を変更', trip:'🚗 利用', deliv:'📦 配送', res:'車・会議室', date:'日付', start:'開始', end:'終了', tbd:'時間未定',
     dest:'行き先・内容', topic:'会議の内容', what:'配送物と届け先', phDest:'予約の詳細を入力してください', phTopic:'会議の内容を入力してください', phWhat:'配送の詳細を入力してください', link:'地図リンク（任意）', driver:'運転手の名前', destPh:'例：トヨタ バンプリーで打ち合わせ', save:'保存', cancel:'閉じる',
     cancelBk:'予約をキャンセル', sureCancel:'この予約をキャンセルしますか？', yesCancel:'キャンセルする', back:'戻る', join:'🙋 相乗り', joinSub:'この車に同乗する', send:'📦 荷物を託す', sendSub:'この車で荷物・書類を届ける',
-    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便', withDv:'同送', nJobs:'{n}件', grpH:'📦 この時間帯の配送',
+    leave:'相乗りをやめる', joinNote:'乗車場所・メモ（任意）', joinNotePh:'例：バンナーで降ります', joinGo:'相乗りする', joined:'相乗り済みです', riders:'同乗者', withTrip:'同行便', withDv:'同送', nJobs:'{n}件', swap:'🔄 交換を依頼', swapSub:'この予約と車・時間を交換', swapH:'🔄 予約の交換依頼', swapMine:'交換に出すあなたの予約', swapWhat:'交換する内容', mCar:'🚗 車', mRoom:'🏢 部屋', mTime:'⏰ 時間', mBoth:'🔄 両方', you:'あなた', after:'交換後', swapGo:'依頼を送る', swapSent:'依頼を送りました。相手がLINEで回答します。', noMine:'交換に出せる予約がありません（車は車、部屋は部屋と交換）', w_clash:'他の予約と重なるため交換できません', w_tbd:'時間未定の配送は車のみ交換できます', w_same:'交換しても変わりません', w_type:'車と部屋は交換できません', w_past:'過去の予約は交換できません', w_own:'自分の予約とは交換できません', w_nobody:'この予約はLINE以外で作成されたため、依頼を送れません', w_gone:'予約が見つかりません', w_mode:'交換する内容を選んでください', grpH:'📦 この時間帯の配送',
     by:'予約者', openMap:'🌏 地図を開く', stP:'⏳ ドライバー確認待ち', stA:'✅ ドライバー承諾済み', stD:'❌ ドライバーが辞退', testTag:'🧪 テスト',
     regH:'初回登録', regTxt:'英語のニックネームと部署を登録してください（1回のみ）', nick:'ニックネーム（英字）', dept:'部署', regGo:'登録する',
     booked:'✅ 予約しました', savedT:'✅ 保存しました', cancelled:'キャンセルしました', joinedT:'🙋 相乗りしました', leftT:'相乗りをやめました', free:'空き',
@@ -154,6 +154,56 @@ const $ = id => document.getElementById(id);
 const t = k => (T[L] && T[L][k]) || T.en[k] || k;
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
 const toMin = s => { const [h, m] = String(s).split(':').map(Number); return h * 60 + (m || 0); };
+/* 🔄 Swap: pick one of my bookings and what to swap; the other person answers in LINE */
+function swapPlan(A, B, mode) {
+  const ra = resOf(A.car), rb = resOf(B.car);
+  if (!ra || !rb) return { why: 'gone' };
+  if (ra.type !== rb.type) return { why: 'type' };
+  if (!mode) return { why: 'mode' };
+  if (mode !== 'car' && (isTbd(A) || isTbd(B))) return { why: 'tbd' };
+  const pick = (x, y, useCar, useTime) => ({ car: useCar ? y.car : x.car, date: useTime ? y.date : x.date, start: useTime ? y.start : x.start, end: useTime ? y.end : x.end, kind: x.kind });
+  const na = pick(A, B, mode !== 'time', mode !== 'car'), nb = pick(B, A, mode !== 'time', mode !== 'car');
+  const pr = o => [o.car, o.date, o.start, o.end].join('|');
+  if (pr(na) === pr(A) && pr(nb) === pr(B)) return { why: 'same' };
+  const ov = (x, o) => o.car === x.car && o.date === x.date && !isTbd(o) && !isTbd(x) && toMin(o.start) < toMin(x.end) && toMin(o.end) > toMin(x.start);
+  const hit = x => x.kind !== 'delivery' && S.bks.some(o => o.id !== A.id && o.id !== B.id && o.kind !== 'delivery' && ov(x, o));
+  if (hit(na) || hit(nb) || (na.kind !== 'delivery' && nb.kind !== 'delivery' && ov(na, nb))) return { why: 'clash' };
+  return { na, nb };
+}
+const slotTxt = o => (resOf(o.car) ? resOf(o.car).title : o.car) + ' · ' + shortDate(o.date) + ' ' + (isTbd(o) ? 'TBD' : o.start + '–' + o.end);
+let swapSt = null;
+function askSwap(id) {
+  if (needReg(() => askSwap(id))) return;
+  const B = S.bks.find(x => x.id === id); if (!B) return;
+  const type = resOf(B.car) && resOf(B.car).type;
+  const mine = S.bks.filter(x => x.mine && x.id !== id && resOf(x.car) && resOf(x.car).type === type && (isTbd(x) || x.date >= S.today));
+  if (!mine.length) { openSheet(`<h3>${esc(t('swapH'))}</h3><div class="sub" style="text-align:left">${esc(t('noMine'))}</div><button class="btn sec" onclick="showBk('${id}')">${esc(t('back'))}</button>`); return; }
+  swapSt = { b: id, a: mine[0].id, mode: '' };
+  drawSwap();
+}
+function drawSwap() {
+  const B = S.bks.find(x => x.id === swapSt.b), A = S.bks.find(x => x.id === swapSt.a);
+  const type = resOf(B.car).type, mine = S.bks.filter(x => x.mine && x.id !== B.id && resOf(x.car) && resOf(x.car).type === type && (isTbd(x) || x.date >= S.today));
+  const modes = [['car', type === 'room' ? t('mRoom') : t('mCar')], ['time', t('mTime')], ['both', t('mBoth')]];
+  const plan = swapPlan(A, B, swapSt.mode);
+  const prev = plan.na ? `<div class="stop"><b>${esc(t('after'))}</b><br>👤 ${esc(t('you'))} (${esc(A.id)}): ${esc(slotTxt(A))}<br>→ <b>${esc(slotTxt(plan.na))}</b><br>
+      👤 ${esc(B.name)} (${esc(B.id)}): ${esc(slotTxt(B))}<br>→ <b>${esc(slotTxt(plan.nb))}</b></div>` : '';
+  openSheet(`<h3>${esc(t('swapH'))}</h3>
+    <div class="sub" style="text-align:left">↔ ${esc(B.name)} · ${esc(slotTxt(B))} · ${esc(B.dest)}</div>
+    <div class="lab">${esc(t('swapMine'))}</div>
+    ${mine.map(x => `<label class="chk"><input type="radio" name="swA" ${x.id === A.id ? 'checked' : ''} onchange="swapSt.a='${x.id}';drawSwap()"> ${esc(slotTxt(x))} · ${esc(x.dest)}</label>`).join('')}
+    <div class="lab">${esc(t('swapWhat'))}</div>
+    <div class="seg">${modes.map(([m, l]) => { const ok = !!swapPlan(A, B, m).na; return `<button class="${swapSt.mode === m ? 'on' : ''}" style="${ok ? '' : 'opacity:.4'}" onclick="swapSt.mode='${m}';drawSwap()">${esc(l)}</button>`; }).join('')}</div>
+    ${prev}
+    <div class="err" id="err" style="display:${plan.why && swapSt.mode ? 'block' : 'none'}">${plan.why && swapSt.mode ? esc(t('w_' + plan.why)) : ''}</div>
+    <div class="row2"><button class="btn sec" onclick="showBk('${B.id}')">${esc(t('back'))}</button><button class="btn pri" id="swGo" ${plan.na ? '' : 'disabled style="opacity:.5"'} onclick="sendSwap()">${esc(t('swapGo'))}</button></div>`);
+}
+async function sendSwap() {
+  $('swGo').disabled = true;
+  const r = await api('swapAsk', { mine: swapSt.a, other: swapSt.b, mode: swapSt.mode });
+  if (!r.ok) { $('swGo').disabled = false; if (r.code === 'E-SWAP') { const e = $('err'); e.textContent = t('w_' + (r.why || 'gone')); e.style.display = 'block'; return; } return showErr(r); }
+  closeSheet(); toast(t('swapSent'));
+}
 /* Deliveries in one column that overlap each other become one group {group:[…], start, end} */
 function groupDeliv(list) {
   const out = list.filter(b => b.kind !== 'delivery'), dv = list.filter(b => b.kind === 'delivery').sort((a, b) => toMin(a.start) - toMin(b.start));
@@ -579,6 +629,8 @@ function showBk(id) {
        <div style="flex:1"><button class="btn sec" onclick="sendWith('${b.id}')">${esc(t('send'))}</button><div class="sub">${esc(t('sendSub'))}</div></div></div>`;
   else if (r && r.type === 'car' && b.kind === 'delivery' && (isTbd(b) || b.date >= S.today))   // 📦 someone's delivery: send mine along with it
     acts = `<button class="btn pri" onclick="sendWith('${b.id}')">${esc(t('send'))}</button><div class="sub">${esc(t('sendSub'))}</div>`;
+  if (!b.mine && r && (isTbd(b) || b.date >= S.today))                              // 🔄 trade car / time with this booking
+    acts += `<button class="btn sec" style="margin-top:8px" onclick="askSwap('${b.id}')">${esc(t('swap'))}</button><div class="sub">${esc(t('swapSub'))}</div>`;
   openSheet(`<h3>${b.kind === 'delivery' ? '📦 ' : ''}${esc(r ? r.title : b.car)} <small style="color:var(--mu);font-weight:400">${esc(drv(r))}</small></h3>
     <div class="kv">
       <div><span>📅</span><span>${esc(fmtDate(b.date))}</span></div>

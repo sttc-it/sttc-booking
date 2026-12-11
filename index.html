@@ -103,7 +103,7 @@ setTimeout(function () {
 /* ===== Settings ===== */
 const LIFF_ID = '2013107900-PrK8QCZd';
 const API_URL = 'https://script.google.com/macros/s/AKfycbzOgb3qAISYUBhOC59QbWK85WwMAyd5Eie5iVtl98leH-DB_DKIpJTmQRGZpJSZE9taGg/exec';   // the Apps Script web app URL that ends in /exec (Deploy → Manage deployments)
-const PAGE_VERSION = 'P1.8';
+const PAGE_VERSION = 'P1.9';
 const DEBUG = /debug(=|%3D)1/.test(location.search);
 
 /* ===== Texts ===== */
@@ -177,6 +177,13 @@ const drv = r => r && r.driver ? (r.driver[L] || r.driver.en || '') : '';
     idToken = liff.getIDToken();
   } catch (e) { return fatal('E-LIFF', 'LIFF init failed', e); }
   if (/PASTE_YOUR/.test(API_URL)) return fatal('E-CONFIG', 'API_URL is not set in index.html');
+  // a link with ?tab=room (from the chat's "book a room") opens the rooms tab
+  try {
+    const q = new URLSearchParams(location.search);
+    let tab = q.get('tab');
+    if (!tab && q.get('liff.state')) tab = new URLSearchParams(decodeURIComponent(q.get('liff.state')).replace(/^[^?]*\?/, '')).get('tab');
+    if (tab === 'room') kind = 'room';
+  } catch (e) {}
   drawChrome();
   window.__step = 'loading data from Apps Script (API_URL? deployment access "Anyone"?)';
   await load(true);
